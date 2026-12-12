@@ -154,3 +154,8 @@ test("slugify and Channel 4 direct links", () => {
   assert.strictEqual(C.serviceDirectUrl("Netflix", "Heat", "GB"), null);
   assert.strictEqual(C.serviceDirectUrl("Channel 4", "!!!", "GB"), null);
 });
+
+test("Sky Cinema links search NOW via Google", () => {
+  assert.strictEqual(C.serviceSearchUrl("Sky Cinema", "Drive-Away Dolls", "GB"),
+    "https://www.google.com/search?q=site%3Anowtv.com%20Drive-Away%20Dolls");
+});

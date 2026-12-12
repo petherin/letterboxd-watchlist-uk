@@ -177,7 +177,8 @@
     "BBC iPlayer": (q) => "https://www.bbc.co.uk/iplayer/search?q=" + q,
     "ITVX": (q) => "https://www.itv.com/watch/search?q=" + q,
     "Channel 4": (q) => "https://www.channel4.com/search?q=" + q,
-    "Sky Cinema": (q) => "https://www.sky.com/watch/search?q=" + q,
+    // Sky's own search address didn't work, and NOW/Sky film pages use IDs we can't build, so search NOW via Google.
+    "Sky Cinema": (q) => "https://www.google.com/search?q=site%3Anowtv.com%20" + q,
     "Disney+": (q) => "https://www.disneyplus.com/search?q=" + q,
     "Apple TV": (q) => "https://tv.apple.com/gb/search?term=" + q,
     "Amazon Prime": (q) => "https://www.amazon.co.uk/s?i=instant-video&k=" + q,
