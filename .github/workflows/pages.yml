@@ -30,7 +30,7 @@ jobs:
           node-version: 22
 
       - name: Test web code
-        run: node --test tests/web/core.test.js
+        run: npm test
 
       - name: Stamp version into the page
         run: |
@@ -41,8 +41,8 @@ jobs:
           # The commit id goes in as semver build metadata (+sha), so every deploy is distinguishable.
           VERSION="v${SEMVER}+$(git rev-parse --short HEAD) · $(date -u +'%-d %b %Y %H:%M UTC')"
           sed -i "s|__VERSION__|${VERSION}|" docs/index.html
-          # Cache-bust core.js so phones never run a stale script with a new page.
-          sed -i "s|__BUILD__|$(git rev-parse --short HEAD)|" docs/index.html
+          # Cache-bust every script (the page and the modules it imports) so phones never mix old and new code.
+          sed -i "s|__BUILD__|$(git rev-parse --short HEAD)|g" docs/index.html docs/js/*.js
           grep -n 'id="version"' docs/index.html
 
       - uses: actions/configure-pages@v5

@@ -22,20 +22,37 @@ The version follows [semver](https://semver.org) and lives in the `VERSION` file
 
 ## Security
 
-The page sets a Content-Security-Policy: scripts only from this site, and network requests only to `api.themoviedb.org`. Film titles are inserted as text, never as HTML. Your key and film list stay in your browser's storage. Browser storage is shared by every Pages site under the same `<username>.github.io` address, so don't host untrusted pages there. A test (`tests/web/core.test.js`) fails if an inline script is added, because the policy would block it.
+The page sets a Content-Security-Policy: scripts only from this site, and network requests only to `api.themoviedb.org`. Film titles are inserted as text, never as HTML. Your key and film list stay in your browser's storage. Browser storage is shared by every Pages site under the same `<username>.github.io` address, so don't host untrusted pages there. A test (`tests/web/site.test.js`) fails if an inline script is added, because the policy would block it.
 
 ## Notes
 
-- Streaming names change. If a service never shows up, add the name TMDB uses to the aliases in `docs/core.js`.
+- Streaming names change. If a service never shows up, add the name TMDB uses to the aliases in `docs/js/services.js`.
 - Sky Cinema appears as "Sky Go" on TMDB, which also covers non-Cinema content, so Sky results are approximate.
 
 ## Development
 
-The app is `docs/index.html` and `docs/core.js`, with no build step or dependencies. Run the tests with Node 20 or newer:
+No build step and no dependencies: the app is plain ES modules in `docs/js/`.
+
+| File | What it does |
+| --- | --- |
+| `services.js` | Which services we look for, how TMDB names them, matching a film against them |
+| `watchlist.js` | Reads the Letterboxd export (the zip or `watchlist.csv`) |
+| `tmdb.js` | TMDB client with a cache |
+| `check.js` | Checks a whole watchlist against TMDB |
+| `links.js` | Where each film's links go |
+| `results.js` | Grouping by service and the plain-text share summary |
+| `render.js` | Draws the results |
+| `storage.js` | What the site remembers on the device |
+| `app.js` | Wires the page together |
+
+Run the tests with Node 20 or newer, and serve the site locally (it needs `http://`, not `file://`, because it uses modules):
 
 ```bash
-node --test tests/web/core.test.js
+npm test
+npm run serve   # then open http://localhost:8000
 ```
+
+Every local import ends in `?v=__BUILD__`, which the deploy replaces with the commit id so phones never mix old and new files. A test checks that none is missed.
 
 ## Credits
 

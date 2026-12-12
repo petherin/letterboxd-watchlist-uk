@@ -1,0 +1,68 @@
+// Drawing the results. Film titles and links are only ever inserted as text or as vetted https links, never as HTML.
+
+import { groupByService } from "./results.js?v=__BUILD__";
+import { serviceLinks } from "./links.js?v=__BUILD__";
+
+const BUCKET_LABELS = { flatrate: "subscription", free: "free", ads: "free with ads" };
+
+const isHttps = (url) => /^https:\/\//.test(url || "");
+const filmLabel = (film) => (film.year ? `${film.title} (${film.year})` : film.title);
+
+/** Make an element: el("li", "main", child, "text", ...). */
+function el(tag, className, ...children) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.append(...children);
+  return node;
+}
+
+/** A link that opens in a new tab. */
+function anchor(href, text, className) {
+  const a = el("a", className, text);
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
+}
+
+/** [a, b, c] -> [a, " · ", b, " · ", c] */
+const separatedByDots = (nodes) => nodes.flatMap((node, i) => (i === 0 ? [node] : [" · ", node]));
+
+/** One film: its title (linking to the service), what TMDB said, and small links underneath. */
+function filmRow({ film, link, details }, service) {
+  const links = service ? serviceLinks(service, film.title) : null;
+  const row = el("li", "", links ? anchor(links.main, filmLabel(film), "main") : filmLabel(film));
+
+  const meta = el("div", "links");
+  const why = service ? details.find((d) => d.service === service) : null;
+  if (why) meta.append(el("div", "", `TMDB lists: ${why.provider} (${BUCKET_LABELS[why.bucket] || why.bucket})`));
+
+  const smallLinks = [
+    links && links.fallback && anchor(links.fallback.url, links.fallback.label),
+    link && anchor(link, "Where to watch"),
+    isHttps(film.uri) && anchor(film.uri, "Letterboxd"),
+  ].filter(Boolean);
+  meta.append(...separatedByDots(smallLinks));
+
+  if (meta.childNodes.length > 0) row.append(meta);
+  return row;
+}
+
+/** A collapsible group of films. `service` is null for films with no service (the "not matched" group). */
+function section(title, rows, service, { open = true } = {}) {
+  const box = el("details");
+  box.open = open;
+  box.append(
+    el("summary", "", title, el("span", "n", String(rows.length))),
+    el("ul", "", ...rows.map((row) => filmRow(row, service))),
+  );
+  return box;
+}
+
+/** Replace the contents of `container` with the results: one group per service, then films TMDB couldn't match. */
+export function renderResults(container, rows) {
+  const sections = groupByService(rows).map(({ service, items }) => section(service, items, service));
+  const notFound = rows.filter((row) => !row.found);
+  if (notFound.length > 0) sections.push(section("Not matched on TMDB", notFound, null, { open: false }));
+  container.replaceChildren(...sections);
+}
