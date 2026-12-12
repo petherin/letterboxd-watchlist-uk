@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14181c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Watchlist UK">
+<title>Watchlist UK</title>
+<style>
+  :root { --bg:#fff; --fg:#14181c; --muted:#667; --card:#f3f4f6; --accent:#00a35a; --border:#d9dce1; --err:#c0392b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14181c; --fg:#eef0f2; --muted:#9aa4af; --card:#1f252b; --accent:#40c987; --border:#333b44; --err:#ff7b6b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:max(16px, env(safe-area-inset-top)) 16px 48px; background:var(--bg); color:var(--fg);
+         font:16px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; max-width:640px; margin-inline:auto; }
+  h1 { font-size:1.4rem; margin:.2em 0 .1em; }
+  p.sub { margin:0 0 1.2em; color:var(--muted); }
+  label { display:block; font-weight:600; margin:1em 0 .3em; }
+  input, select, button { font:inherit; width:100%; padding:.7em .8em; border-radius:10px; border:1px solid var(--border);
+                          background:var(--card); color:var(--fg); }
+  button { background:var(--accent); color:#04130b; border:0; font-weight:700; margin-top:1.2em; }
+  button:disabled { opacity:.5; }
+  button.link { background:none; color:var(--muted); font-weight:400; width:auto; padding:.3em 0; margin:.4em 0 0; text-decoration:underline; border:0; }
+  .hint { color:var(--muted); font-size:.85rem; margin:.3em 0 0; }
+  .row { display:flex; gap:10px; } .row > * { flex:1; }
+  progress { width:100%; height:10px; margin-top:1em; accent-color:var(--accent); }
+  #error { color:var(--err); margin-top:1em; font-weight:600; }
+  #summary { font-weight:700; margin:1.4em 0 .6em; }
+  details { background:var(--card); border-radius:12px; margin:8px 0; padding:0 14px; }
+  summary { padding:.8em 0; font-weight:600; cursor:pointer; }
+  summary .n { float:right; color:var(--muted); font-weight:400; }
+  ul { margin:0; padding:0 0 .8em 1.1em; } li { margin:.25em 0; }
+  a { color:var(--accent); }
+  footer { margin-top:2.5em; color:var(--muted); font-size:.8rem; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<h1>Watchlist UK</h1>
+<p class="sub">Which films on your Letterboxd watchlist are included on BBC, ITV, Channel 4, Sky Cinema, Disney+, Apple TV, Prime, Paramount+ or Netflix?</p>
+
+<form id="form">
+  <label for="key">TMDB API key</label>
+  <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste once, saved on this device only" required>
+  <p class="hint">Free at themoviedb.org → Settings → API. Either the API key or the read access token works.</p>
+
+  <label for="file">Letterboxd export</label>
+  <input id="file" type="file" accept=".csv,.zip,text/csv,application/zip" required>
+  <p class="hint">The .zip from Letterboxd (Settings → Data → Export), or its watchlist.csv. Read in your browser, never uploaded.</p>
+
+  <div class="row">
+    <div><label for="region">Region</label>
+      <input id="region" value="GB" maxlength="2" autocapitalize="characters"></div>
+  </div>
+
+  <button id="go" type="submit">Check my watchlist</button>
+  <button id="forget" class="link" type="button">Forget saved key and cache</button>
+</form>
+
+<progress id="bar" hidden></progress>
+<div id="error" role="alert"></div>
+<div id="summary"></div>
+<div id="results"></div>
+
+<footer>Availability data from JustWatch via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+
+<script src="core.js"></script>
+<script>
+(() => {
+  const C = window.WatchlistCore;
+  const $ = (id) => document.getElementById(id);
+  const KEY = "wl-uk-key", CACHE = "wl-uk-cache";
+  const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const safeDel = (k) => { try { localStorage.removeItem(k); } catch {} };
+
+  $("key").value = safeGet(KEY) || "";
+
+  $("forget").onclick = () => {
+    safeDel(KEY); safeDel(CACHE); $("key").value = "";
+    $("error").textContent = ""; $("summary").textContent = "Saved key and cache cleared."; $("results").replaceChildren();
+  };
+
+  function render(rows, total, region) {
+    const out = $("results");
+    out.replaceChildren();
+    const available = rows.filter((r) => r.services && r.services.length);
+    const missing = rows.filter((r) => r.services === null).map((r) => r.film);
+    $("summary").textContent = `${available.length} of ${total} films are included on your services.`;
+
+    const group = (title, films) => {
+      const d = document.createElement("details");
+      d.open = true;
+      const s = document.createElement("summary");
+      s.textContent = title;
+      const n = document.createElement("span"); n.className = "n"; n.textContent = films.length;
+      s.appendChild(n); d.appendChild(s);
+      const ul = document.createElement("ul");
+      for (const f of films) {
+        const li = document.createElement("li");
+        const label = f.year ? `${f.title} (${f.year})` : f.title;
+        if (/^https:\/\//.test(f.uri || "")) {
+          const a = document.createElement("a");
+          a.href = f.uri; a.textContent = label; a.target = "_blank"; a.rel = "noopener noreferrer";
+          li.appendChild(a);
+        } else li.textContent = label;
+        ul.appendChild(li);
+      }
+      d.appendChild(ul); out.appendChild(d);
+    };
+
+    for (const service of Object.keys(C.SERVICES)) {
+      const films = available.filter((r) => r.services.includes(service)).map((r) => r.film)
+        .sort((a, b) => a.title.localeCompare(b.title));
+      if (films.length) group(service, films);
+    }
+    if (missing.length) { group("Not matched on TMDB", missing); out.lastChild.open = false; }
+  }
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = $("error"), bar = $("bar"), go = $("go");
+    err.textContent = ""; $("summary").textContent = ""; $("results").replaceChildren();
+    go.disabled = true; bar.hidden = false; bar.removeAttribute("value");
+    try {
+      const token = $("key").value.trim();
+      const region = ($("region").value.trim() || "GB").toUpperCase();
+      const file = $("file").files[0];
+      if (!file) throw new Error("Choose your Letterboxd export first.");
+      safeSet(KEY, token);
+
+      const isZip = /\.zip$/i.test(file.name) || file.type === "application/zip";
+      const text = isZip ? await C.readZipText(await file.arrayBuffer()) : await file.text();
+      const films = C.parseWatchlist(text);
+      if (!films.length) throw new Error("No films found in that file.");
+
+      let cache; try { cache = JSON.parse(safeGet(CACHE) || "null") || undefined; } catch { cache = undefined; }
+      const client = new C.TMDB(token, { cache, onSave: () => safeSet(CACHE, JSON.stringify(client.cache)) });
+
+      bar.max = films.length; bar.value = 0;
+      const rows = await C.checkFilms(films, client, region, C.SERVICES, (done, total) => {
+        bar.value = done; $("summary").textContent = `Checking ${done} / ${total}…`;
+      });
+      render(rows, films.length, region);
+    } catch (ex) {
+      err.textContent = ex.message || String(ex);
+      $("summary").textContent = "";
+    } finally {
+      go.disabled = false; bar.hidden = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>

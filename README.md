@@ -6,7 +6,13 @@ Checks your watchlist against: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disne
 
 "Free to watch" means free or included with a subscription you already have. Rent and buy options are ignored.
 
-## Setup
+## Web version (works on your phone)
+
+`docs/` is a single-page app that does the same thing in the browser. Your export is read locally and never uploaded, and your TMDB key is saved only in your browser's storage.
+
+To host it free on GitHub Pages (the repo must be public): **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`**. Then open `https://<your-username>.github.io/letterboxd-watchlist-uk/` on your phone, and use Share → Add to Home Screen if you like. Note that the TMDB key is entered in the page and is never stored in this repo.
+
+## Command-line setup
 
 1. Get a free TMDB API key at <https://www.themoviedb.org/settings/api> (either the v3 key or the v4 read access token works).
 2. Export your Letterboxd data: **Settings → Data → Export your data**. You get a zip containing `watchlist.csv`.
@@ -37,7 +43,8 @@ Streaming names change. If a service shows nothing, run `watchlist-uk --list-pro
 
 ```bash
 pip install -e ".[dev]"
-pytest
+pytest                              # Python
+node --test tests/web/core.test.js  # web version
 ```
 
 ## Credits
