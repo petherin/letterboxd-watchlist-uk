@@ -12,6 +12,10 @@ Checks your watchlist against: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disne
 
 To host it free on GitHub Pages (the repo must be public): **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` then tests and deploys `docs/` on every push to `main`, and stamps the version at the bottom of the page, for example `v0.1.0+a1b2c3d`.
 
+### Links in the web version
+
+Each film's title opens that service's search page for it (UK sites only, best effort, so it lands on search results and not the film page). Under it, **Where to watch** opens TMDB's page listing the services, and **Letterboxd** opens the film on Letterboxd.
+
 ### Versioning
 
 The version follows [semver](https://semver.org) and lives in one place: `version` in `pyproject.toml`. Bump the patch number for fixes, minor for new features and major for breaking changes. The `+a1b2c3d` part is the commit id (semver build metadata), added automatically so every deploy is distinguishable. Then open `https://<your-username>.github.io/letterboxd-watchlist-uk/` on your phone, and use Share → Add to Home Screen if you like. Note that the TMDB key is entered in the page and is never stored in this repo.

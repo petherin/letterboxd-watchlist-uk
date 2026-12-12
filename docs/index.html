@@ -34,6 +34,9 @@
   summary .n { float:right; color:var(--muted); font-weight:400; }
   ul { margin:0; padding:0 0 .8em 1.1em; } li { margin:.25em 0; }
   a { color:var(--accent); }
+  li a.main { font-weight:600; }
+  .links { font-size:.85rem; color:var(--muted); }
+  .links a { display:inline-block; padding:.25em 0; }
   footer { margin-top:2.5em; color:var(--muted); font-size:.8rem; }
   [hidden] { display:none !important; }
 </style>
@@ -90,40 +93,55 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
     $("error").textContent = ""; $("summary").textContent = "Saved key and cache cleared."; $("results").replaceChildren();
   };
 
+  function addLink(parent, href, text, cls) {
+    const a = document.createElement("a");
+    a.href = href; a.textContent = text; a.target = "_blank"; a.rel = "noopener noreferrer";
+    if (cls) a.className = cls;
+    parent.appendChild(a);
+    return a;
+  }
+
   function render(rows, total, region) {
     const out = $("results");
     out.replaceChildren();
     const available = rows.filter((r) => r.services && r.services.length);
-    const missing = rows.filter((r) => r.services === null).map((r) => r.film);
+    const missing = rows.filter((r) => r.services === null);
     $("summary").textContent = `${available.length} of ${total} films are included on your services.`;
 
-    const group = (title, films) => {
+    // service === null for the "not matched" group
+    const group = (title, items, service) => {
       const d = document.createElement("details");
       d.open = true;
       const s = document.createElement("summary");
       s.textContent = title;
-      const n = document.createElement("span"); n.className = "n"; n.textContent = films.length;
+      const n = document.createElement("span"); n.className = "n"; n.textContent = items.length;
       s.appendChild(n); d.appendChild(s);
       const ul = document.createElement("ul");
-      for (const f of films) {
+      for (const { film: f, link } of items) {
         const li = document.createElement("li");
         const label = f.year ? `${f.title} (${f.year})` : f.title;
+        const main = service ? C.serviceSearchUrl(service, f.title, region) : null;
+        if (main) addLink(li, main, label, "main");
+        else li.appendChild(document.createTextNode(label));
+        const meta = document.createElement("div");
+        meta.className = "links";
+        if (link) addLink(meta, link, "Where to watch");
         if (/^https:\/\//.test(f.uri || "")) {
-          const a = document.createElement("a");
-          a.href = f.uri; a.textContent = label; a.target = "_blank"; a.rel = "noopener noreferrer";
-          li.appendChild(a);
-        } else li.textContent = label;
+          if (meta.childNodes.length) meta.appendChild(document.createTextNode(" · "));
+          addLink(meta, f.uri, "Letterboxd");
+        }
+        if (meta.childNodes.length) li.appendChild(meta);
         ul.appendChild(li);
       }
       d.appendChild(ul); out.appendChild(d);
     };
 
     for (const service of Object.keys(C.SERVICES)) {
-      const films = available.filter((r) => r.services.includes(service)).map((r) => r.film)
-        .sort((a, b) => a.title.localeCompare(b.title));
-      if (films.length) group(service, films);
+      const items = available.filter((r) => r.services.includes(service))
+        .sort((a, b) => a.film.title.localeCompare(b.film.title));
+      if (items.length) group(service, items, service);
     }
-    if (missing.length) { group("Not matched on TMDB", missing); out.lastChild.open = false; }
+    if (missing.length) { group("Not matched on TMDB", missing, null); out.lastChild.open = false; }
   }
 
   $("form").addEventListener("submit", async (e) => {

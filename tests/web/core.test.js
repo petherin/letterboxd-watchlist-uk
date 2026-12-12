@@ -87,7 +87,7 @@ function fakeFetch(log) {
       return json({ results: [{ id: q === "Heat" ? 1 : 2, release_date: "1995-12-15" }] });
     }
     if (u.pathname === "/3/movie/1/watch/providers")
-      return json({ results: { GB: { flatrate: [{ provider_name: "Netflix" }] } } });
+      return json({ results: { GB: { link: "https://www.themoviedb.org/movie/1-heat/watch?locale=GB", flatrate: [{ provider_name: "Netflix" }] } } });
     return json({ results: {} });
   };
 }
@@ -98,6 +98,8 @@ test("checkFilms: matches, no-provider films, unknowns, and caching", async () =
   const films = [{ title: "Heat", year: 1995 }, { title: "Other", year: 1995 }, { title: "Unknown", year: 2001 }];
   const rows = await C.checkFilms(films, client, "GB", C.SERVICES);
   assert.deepStrictEqual(rows.map((r) => r.services), [["Netflix"], [], null]);
+  assert.strictEqual(rows[0].link, "https://www.themoviedb.org/movie/1-heat/watch?locale=GB");
+  assert.strictEqual(rows[1].link, null);
   const calls = log.length;
   await C.checkFilms(films, client, "GB", C.SERVICES);
   assert.strictEqual(log.length, calls, "second run should be served from cache");
@@ -116,4 +118,19 @@ test("TMDB sends bearer token for v4 tokens and api_key for v3 keys", async () =
 test("401 gives a helpful error", async () => {
   const f = async () => ({ status: 401, ok: false, json: async () => ({}) });
   await assert.rejects(new C.TMDB("bad", { fetchImpl: f }).get("/x"), /rejected the API key/);
+});
+
+test("serviceSearchUrl encodes titles and only applies to GB", () => {
+  assert.strictEqual(C.serviceSearchUrl("Netflix", "Hello, World & Co", "GB"),
+    "https://www.netflix.com/search?q=Hello%2C%20World%20%26%20Co");
+  assert.strictEqual(C.serviceSearchUrl("Netflix", "Heat", "US"), null);
+  assert.strictEqual(C.serviceSearchUrl("Nope", "Heat", "GB"), null);
+  for (const s of Object.keys(C.SERVICES)) assert.match(C.serviceSearchUrl(s, "Heat", "GB"), /^https:\/\//, s);
+});
+
+test("safeTmdbLink only trusts themoviedb.org links", () => {
+  assert.strictEqual(C.safeTmdbLink("https://www.themoviedb.org/movie/1/watch"), "https://www.themoviedb.org/movie/1/watch");
+  assert.strictEqual(C.safeTmdbLink("https://evil.example/x"), null);
+  assert.strictEqual(C.safeTmdbLink("javascript:alert(1)"), null);
+  assert.strictEqual(C.safeTmdbLink(undefined), null);
 });

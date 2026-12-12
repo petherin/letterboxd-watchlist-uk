@@ -167,6 +167,30 @@
     }
   }
 
+  // Best-effort search pages on each service (UK sites). These land on search results for the title.
+  const SEARCH_URLS = {
+    "BBC iPlayer": (q) => "https://www.bbc.co.uk/iplayer/search?q=" + q,
+    "ITVX": (q) => "https://www.itv.com/watch/search?q=" + q,
+    "Channel 4": (q) => "https://www.channel4.com/search?q=" + q,
+    "Sky Cinema": (q) => "https://www.sky.com/watch/search?q=" + q,
+    "Disney+": (q) => "https://www.disneyplus.com/search?q=" + q,
+    "Apple TV": (q) => "https://tv.apple.com/gb/search?term=" + q,
+    "Amazon Prime": (q) => "https://www.amazon.co.uk/s?i=instant-video&k=" + q,
+    "Paramount+": (q) => "https://www.paramountplus.com/gb/search/?q=" + q,
+    "Netflix": (q) => "https://www.netflix.com/search?q=" + q,
+  };
+
+  function serviceSearchUrl(service, title, region) {
+    const build = SEARCH_URLS[service];
+    if (!build || String(region || "").toUpperCase() !== "GB") return null;
+    return build(encodeURIComponent(title));
+  }
+
+  // TMDB's per-film "where to watch" page; only trust links on themoviedb.org.
+  function safeTmdbLink(link) {
+    return typeof link === "string" && /^https:\/\/www\.themoviedb\.org\//.test(link) ? link : null;
+  }
+
   async function checkFilms(films, client, region, services, onProgress, concurrency = 6) {
     const results = new Array(films.length);
     let next = 0, done = 0;
@@ -175,16 +199,24 @@
         const i = next++;
         const film = films[i];
         const id = await client.findMovieId(film.title, film.year);
-        results[i] = id == null ? null : matchServices(await client.regionProviders(id, region), services);
+        if (id == null) results[i] = null;
+        else {
+          const entry = await client.regionProviders(id, region);
+          results[i] = { services: matchServices(entry, services), link: safeTmdbLink(entry.link) };
+        }
         if (onProgress) onProgress(++done, films.length);
       }
     }
     await Promise.all(Array.from({ length: Math.min(concurrency, films.length) }, worker));
     client.onSave();
-    return films.map((film, i) => ({ film, services: results[i] }));
+    return films.map((film, i) => ({
+      film,
+      services: results[i] ? results[i].services : null,
+      link: results[i] ? results[i].link : null,
+    }));
   }
 
-  const api = { SERVICES, INCLUDED, matchServices, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms };
+  const api = { SERVICES, INCLUDED, matchServices, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, safeTmdbLink };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WatchlistCore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
