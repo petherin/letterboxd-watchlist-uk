@@ -34,10 +34,10 @@ jobs:
 
       - name: Stamp version into the page
         run: |
-          # Semver comes from pyproject.toml (bump it by hand: patch = fix, minor = feature, major = breaking).
-          SEMVER="$(sed -nE 's/^version *= *"([^"]+)".*/\1/p' pyproject.toml | head -1)"
+          # Semver comes from the VERSION file (bump it by hand: patch = fix, minor = feature, major = breaking).
+          SEMVER="$(tr -d '[:space:]' < VERSION)"
           echo "$SEMVER" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' \
-            || { echo "pyproject.toml version '$SEMVER' is not MAJOR.MINOR.PATCH"; exit 1; }
+            || { echo "VERSION file '$SEMVER' is not MAJOR.MINOR.PATCH"; exit 1; }
           # The commit id goes in as semver build metadata (+sha), so every deploy is distinguishable.
           VERSION="v${SEMVER}+$(git rev-parse --short HEAD) · $(date -u +'%-d %b %Y %H:%M UTC')"
           sed -i "s|__VERSION__|${VERSION}|" docs/index.html

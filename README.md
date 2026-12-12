@@ -1,58 +1,36 @@
 # letterboxd-watchlist-uk
 
-Which films on your Letterboxd watchlist can you watch right now without paying extra, in the UK?
+A web page that shows which films on your Letterboxd watchlist are included on UK streaming services: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disney+, Apple TV, Amazon Prime, Paramount+ and Netflix.**
 
-Checks your watchlist against: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disney+, Apple TV, Amazon Prime, Paramount+ and Netflix.**
+"Free to watch" means free or included in a subscription you already have. Rent, buy and add-on channels are ignored.
 
-"Free to watch" means free or included with a subscription you already have. Rent and buy options are ignored.
+## Using it
 
-## Web version (works on your phone)
+1. Get a free TMDB API key at <https://www.themoviedb.org/settings/api> (the API key or the read access token both work).
+2. Export your Letterboxd data: **Settings → Data → Export your data** on letterboxd.com. You can use the downloaded `.zip` as it is, or its `watchlist.csv`.
+3. Open the site, paste your TMDB key once, choose the export and tap **Check my watchlist**.
 
-`docs/` is a single-page app that does the same thing in the browser. Your export is read locally and never uploaded, and your TMDB key is saved only in your browser's storage.
+Your export is read in your browser and never uploaded. The TMDB key is saved only in your browser's storage, never in this repo. Each film links to its service's search page (UK sites, best effort), TMDB's "Where to watch" page, and its Letterboxd page.
 
-To host it free on GitHub Pages (the repo must be public): **Settings → Pages → Build and deployment → Source: GitHub Actions**. The workflow in `.github/workflows/pages.yml` then tests and deploys `docs/` on every push to `main`, and stamps the version at the bottom of the page, for example `v0.1.0+a1b2c3d`.
+## Hosting your own copy
 
-### Links in the web version
+The repo must be public for free GitHub Pages. In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. The workflow in `.github/workflows/pages.yml` then tests and deploys `docs/` on every push to `main`, and stamps the version at the bottom of the page, for example `v0.3.0+a1b2c3d`.
 
-Each film's title opens that service's search page for it (UK sites only, best effort, so it lands on search results and not the film page). Under it, **Where to watch** opens TMDB's page listing the services, and **Letterboxd** opens the film on Letterboxd.
+## Versioning
 
-### Versioning
+The version follows [semver](https://semver.org) and lives in the `VERSION` file. Bump the patch number for fixes, minor for new features and major for breaking changes. The `+a1b2c3d` part is the commit id (semver build metadata), added automatically so every deploy is distinguishable.
 
-The version follows [semver](https://semver.org) and lives in one place: `version` in `pyproject.toml`. Bump the patch number for fixes, minor for new features and major for breaking changes. The `+a1b2c3d` part is the commit id (semver build metadata), added automatically so every deploy is distinguishable. Then open `https://<your-username>.github.io/letterboxd-watchlist-uk/` on your phone, and use Share → Add to Home Screen if you like. Note that the TMDB key is entered in the page and is never stored in this repo.
+## Notes
 
-## Command-line setup
-
-1. Get a free TMDB API key at <https://www.themoviedb.org/settings/api> (either the v3 key or the v4 read access token works).
-2. Export your Letterboxd data: **Settings → Data → Export your data**. You get a zip containing `watchlist.csv`.
-3. Install and configure:
-
-```bash
-pip install -e .
-cp .env.example .env   # then paste your key into .env
-```
-
-## Usage
-
-```bash
-watchlist-uk letterboxd-export.zip                    # grouped list in the terminal
-watchlist-uk watchlist.csv --format markdown -o free.md
-watchlist-uk watchlist.csv --format csv -o free.csv
-watchlist-uk watchlist.csv --only Netflix ITVX        # a subset of services
-watchlist-uk --list-providers                         # provider names TMDB uses for GB
-```
-
-Results are cached in `~/.cache/watchlist-uk/` (film lookups indefinitely, availability for 24 hours). Use `--no-cache` to skip it.
-
-## Tweaking the services
-
-Streaming names change. If a service shows nothing, run `watchlist-uk --list-providers` and add the name TMDB uses to the aliases in `src/watchlist_uk/providers.py`. Sky Cinema in particular appears as "Sky Go" on TMDB, which also covers non-Cinema content, so treat Sky results as approximate.
+- Streaming names change. If a service never shows up, add the name TMDB uses to the aliases in `docs/core.js`.
+- Sky Cinema appears as "Sky Go" on TMDB, which also covers non-Cinema content, so Sky results are approximate.
 
 ## Development
 
+The app is `docs/index.html` and `docs/core.js`, with no build step or dependencies. Run the tests with Node 20 or newer:
+
 ```bash
-pip install -e ".[dev]"
-pytest                              # Python
-node --test tests/web/core.test.js  # web version
+node --test tests/web/core.test.js
 ```
 
 ## Credits
