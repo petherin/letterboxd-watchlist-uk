@@ -155,7 +155,9 @@ test("slugify and Channel 4 direct links", () => {
   assert.strictEqual(C.serviceDirectUrl("Channel 4", "!!!", "GB"), null);
 });
 
-test("Sky Cinema links search NOW via Google", () => {
+test("Sky Cinema links search Sky programme pages and NOW via Google", () => {
   assert.strictEqual(C.serviceSearchUrl("Sky Cinema", "Drive-Away Dolls", "GB"),
-    "https://www.google.com/search?q=site%3Anowtv.com%20Drive-Away%20Dolls");
+    "https://www.google.com/search?q=%28site%3Asky.com%2Fwatch%2Fprogramme%20OR%20site%3Anowtv.com%29%20Drive-Away%20Dolls");
+  assert.strictEqual(decodeURIComponent(C.serviceSearchUrl("Sky Cinema", "Heat", "GB").split("q=")[1]),
+    "(site:sky.com/watch/programme OR site:nowtv.com) Heat");
 });
