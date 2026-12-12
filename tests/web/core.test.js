@@ -161,3 +161,20 @@ test("Sky Cinema goes via JustWatch", () => {
   assert.strictEqual(C.serviceSearchLabel("Sky Cinema"), "Search JustWatch");
   assert.strictEqual(C.serviceSearchLabel("Channel 4"), "Search Channel 4");
 });
+
+test("formatResultsText lists films by service and leaves out unmatched films and links", () => {
+  const rows = [
+    { film: { title: "Heat", year: 1995, uri: "https://boxd.it/aaa" }, services: ["Netflix", "BBC iPlayer"] },
+    { film: { title: "Alien", year: null, uri: "" }, services: ["Netflix"] },
+    { film: { title: "Nothing", year: 2000, uri: "" }, services: [] },
+    { film: { title: "Unknown", year: 2001, uri: "" }, services: null },
+  ];
+  const text = C.formatResultsText(rows, 4, "GB");
+  assert.strictEqual(text, [
+    "Films from my watchlist included on UK streaming (2 of 4)",
+    "", "BBC iPlayer (1)", "- Heat (1995)",
+    "", "Netflix (2)", "- Alien", "- Heat (1995)",
+    "", "Availability from JustWatch via TMDB.",
+  ].join("\n"));
+  assert.ok(!text.includes("boxd.it") && !text.includes("Nothing") && !text.includes("Unknown"));
+});

@@ -220,6 +220,21 @@
     return build(title);
   }
 
+  // Plain-text summary for sharing: film titles only, no key, no file, no links to your account.
+  function formatResultsText(rows, total, region) {
+    const avail = rows.filter((r) => r.services && r.services.length);
+    const lines = [`Films from my watchlist included on UK streaming (${avail.length} of ${total})`];
+    for (const service of Object.keys(SERVICES)) {
+      const films = avail.filter((r) => r.services.includes(service)).map((r) => r.film)
+        .sort((a, b) => a.title.localeCompare(b.title));
+      if (!films.length) continue;
+      lines.push("", `${service} (${films.length})`);
+      for (const f of films) lines.push(`- ${f.year ? `${f.title} (${f.year})` : f.title}`);
+    }
+    lines.push("", "Availability from JustWatch via TMDB.");
+    return lines.join("\n");
+  }
+
   // TMDB's per-film "where to watch" page; only trust links on themoviedb.org.
   function safeTmdbLink(link) {
     return typeof link === "string" && /^https:\/\/www\.themoviedb\.org\//.test(link) ? link : null;
@@ -252,7 +267,7 @@
     }));
   }
 
-  const api = { SERVICES, INCLUDED, matchServices, matchDetails, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, serviceDirectUrl, serviceSearchLabel, slugify, safeTmdbLink };
+  const api = { SERVICES, INCLUDED, matchServices, matchDetails, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, serviceDirectUrl, serviceSearchLabel, formatResultsText, slugify, safeTmdbLink };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WatchlistCore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

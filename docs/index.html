@@ -38,6 +38,8 @@
   .links { font-size:.85rem; color:var(--muted); }
   .links a { display:inline-block; padding:.25em 0; }
   footer { margin-top:2.5em; color:var(--muted); font-size:.8rem; }
+  #actions { margin:.4em 0 .8em; } #actions button { margin-top:0; }
+  button.secondary { background:var(--card); color:var(--fg); border:1px solid var(--border); font-weight:600; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -67,6 +69,10 @@
 <progress id="bar" hidden></progress>
 <div id="error" role="alert"></div>
 <div id="summary"></div>
+<div id="actions" class="row" hidden>
+  <button id="share" type="button">Share results</button>
+  <button id="copy" type="button" class="secondary">Copy as text</button>
+</div>
 <div id="results"></div>
 
 <footer>
@@ -108,6 +114,26 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
     $("error").textContent = ""; $("summary").textContent = "Saved key and cache cleared."; $("results").replaceChildren();
   };
 
+  let shareText = "";
+  $("share").onclick = async () => {
+    try { await navigator.share({ title: "Watchlist UK", text: shareText }); }
+    catch (ex) { if (ex && ex.name !== "AbortError") $("error").textContent = "Couldn't open the share sheet. Try Copy as text."; }
+  };
+  $("copy").onclick = async () => {
+    const btn = $("copy");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareText);
+      else {
+        const ta = document.createElement("textarea");
+        ta.value = shareText; document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy"); ta.remove();
+        if (!ok) throw new Error("copy failed");
+      }
+      btn.textContent = "Copied!";
+    } catch { btn.textContent = "Couldn't copy"; }
+    setTimeout(() => { btn.textContent = "Copy as text"; }, 2000);
+  };
+
   function addLink(parent, href, text, cls) {
     const a = document.createElement("a");
     a.href = href; a.textContent = text; a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -122,6 +148,9 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
     const available = rows.filter((r) => r.services && r.services.length);
     const missing = rows.filter((r) => r.services === null);
     $("summary").textContent = `${available.length} of ${total} films are included on your services.`;
+    shareText = C.formatResultsText(rows, total, region);
+    $("share").hidden = !navigator.share;
+    $("actions").hidden = false;
 
     // service === null for the "not matched" group
     const group = (title, items, service) => {
@@ -175,7 +204,7 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = $("error"), bar = $("bar"), go = $("go");
-    err.textContent = ""; $("summary").textContent = ""; $("results").replaceChildren();
+    err.textContent = ""; $("summary").textContent = ""; $("results").replaceChildren(); $("actions").hidden = true;
     go.disabled = true; bar.hidden = false; bar.removeAttribute("value");
     try {
       const token = $("key").value.trim();
