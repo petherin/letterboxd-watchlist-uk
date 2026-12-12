@@ -58,6 +58,16 @@ function makeZip(entries, method) {
   return out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength);
 }
 
+test("matchServices ignores add-on channels that need an extra subscription", () => {
+  const entry = { flatrate: [
+    { provider_name: "Paramount Plus Apple TV Channel" },
+    { provider_name: "Starz Amazon Channel" },
+    { provider_name: "MGM Plus Amazon Channel" },
+    { provider_name: "Netflix Kids" },
+  ] };
+  assert.deepStrictEqual(C.matchServices(entry), []);
+});
+
 test("readZipText reads deflated and stored entries", async () => {
   for (const method of [8, 0]) {
     const zip = makeZip([["ratings.csv", "x,y\n"], ["watchlist.csv", CSV]], method);

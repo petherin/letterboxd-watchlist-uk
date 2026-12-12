@@ -80,3 +80,15 @@ def test_package_version_matches_pyproject():
     declared = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M).group(1)
     assert watchlist_uk.__version__ == declared
     assert re.fullmatch(r"\d+\.\d+\.\d+", declared)
+
+
+def test_add_on_channels_are_not_counted():
+    entry = {
+        "flatrate": [
+            {"provider_name": "Paramount Plus Apple TV Channel"},
+            {"provider_name": "Starz Amazon Channel"},
+            {"provider_name": "MGM Plus Amazon Channel"},
+            {"provider_name": "Netflix Kids"},
+        ],
+    }
+    assert match_services(entry) == []
