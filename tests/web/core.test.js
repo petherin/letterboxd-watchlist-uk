@@ -155,18 +155,9 @@ test("slugify and Channel 4 direct links", () => {
   assert.strictEqual(C.serviceDirectUrl("Channel 4", "!!!", "GB"), null);
 });
 
-test("Sky Cinema links search Sky programme pages and NOW via Google", () => {
-  assert.strictEqual(C.serviceSearchUrl("Sky Cinema", "Drive-Away Dolls", "GB"),
-    "https://www.google.com/search?q=%28site%3Asky.com%2Fwatch%2Fprogramme%20OR%20site%3Anowtv.com%29%20Drive-Away%20Dolls");
-  assert.strictEqual(decodeURIComponent(C.serviceSearchUrl("Sky Cinema", "Heat", "GB").split("q=")[1]),
-    "(site:sky.com/watch/programme OR site:nowtv.com) Heat");
-});
-
-test("Sky Cinema gets extra Sky and NOW search links, others none", () => {
-  assert.deepStrictEqual(C.serviceExtraLinks("Sky Cinema", "Bring Her Back", "GB"), [
-    { label: "Search Sky", url: "https://www.sky.com/search?q=Bring%20Her%20Back" },
-    { label: "Search NOW", url: "https://www.nowtv.com/search?q=Bring%20Her%20Back" },
-  ]);
-  assert.deepStrictEqual(C.serviceExtraLinks("Sky Cinema", "Heat", "US"), []);
-  assert.deepStrictEqual(C.serviceExtraLinks("Netflix", "Heat", "GB"), []);
+test("Sky Cinema goes via JustWatch", () => {
+  assert.strictEqual(C.serviceDirectUrl("Sky Cinema", "Bring Her Back", "GB"), "https://www.justwatch.com/uk/movie/bring-her-back");
+  assert.strictEqual(C.serviceSearchUrl("Sky Cinema", "Bring Her Back", "GB"), "https://www.justwatch.com/uk/search?q=Bring%20Her%20Back");
+  assert.strictEqual(C.serviceSearchLabel("Sky Cinema"), "Search JustWatch");
+  assert.strictEqual(C.serviceSearchLabel("Channel 4"), "Search Channel 4");
 });
