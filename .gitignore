@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# personal data
+*.zip
+watchlist.csv
+free.md
+free.csv
