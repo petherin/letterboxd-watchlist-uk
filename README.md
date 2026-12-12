@@ -20,6 +20,10 @@ The repo must be public for free GitHub Pages. In **Settings → Pages → Build
 
 The version follows [semver](https://semver.org) and lives in the `VERSION` file. Bump the patch number for fixes, minor for new features and major for breaking changes. The `+a1b2c3d` part is the commit id (semver build metadata), added automatically so every deploy is distinguishable.
 
+## Security
+
+The page sets a Content-Security-Policy: scripts only from this site, and network requests only to `api.themoviedb.org`. Film titles are inserted as text, never as HTML. Your key and film list stay in your browser's storage. Browser storage is shared by every Pages site under the same `<username>.github.io` address, so don't host untrusted pages there. A test (`tests/web/core.test.js`) fails if an inline script is added, because the policy would block it.
+
 ## Notes
 
 - Streaming names change. If a service never shows up, add the name TMDB uses to the aliases in `docs/core.js`.

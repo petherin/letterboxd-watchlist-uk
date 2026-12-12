@@ -178,3 +178,15 @@ test("formatResultsText lists films by service and leaves out unmatched films an
   ].join("\n"));
   assert.ok(!text.includes("boxd.it") && !text.includes("Nothing") && !text.includes("Unknown"));
 });
+
+test("index.html keeps a strict CSP and has no inline scripts", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../../docs/index.html"), "utf8");
+  const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1];
+  assert.ok(csp, "CSP meta tag missing");
+  assert.match(csp, /default-src 'none'/);
+  assert.match(csp, /script-src 'self'(;|$)/);
+  assert.match(csp, /connect-src https:\/\/api\.themoviedb\.org(;|$)/);
+  assert.ok(!/unsafe-eval/.test(csp) && !/script-src[^;]*unsafe-inline/.test(csp));
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), "inline <script> would be blocked by the CSP");
+  assert.ok(!/\son[a-z]+\s*=/i.test(html), "inline event handler would be blocked by the CSP");
+});
