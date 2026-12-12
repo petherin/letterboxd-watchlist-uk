@@ -69,3 +69,14 @@ def test_reports():
     assert "[Heat (1995)](https://boxd.it/aaa)" in md
     csv_out = report.render_csv(results, order)
     assert "Heat,1995,Netflix" in csv_out and "Other" not in csv_out
+
+
+def test_package_version_matches_pyproject():
+    import re
+    from pathlib import Path
+    import watchlist_uk
+
+    text = (Path(__file__).parent.parent / "pyproject.toml").read_text()
+    declared = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M).group(1)
+    assert watchlist_uk.__version__ == declared
+    assert re.fullmatch(r"\d+\.\d+\.\d+", declared)

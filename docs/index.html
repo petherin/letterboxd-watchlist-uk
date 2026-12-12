@@ -65,7 +65,9 @@
 <div id="summary"></div>
 <div id="results"></div>
 
-<footer>Availability data from JustWatch via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<footer>
+<p id="version">__VERSION__</p>
+Availability data from JustWatch via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 
 <script src="core.js"></script>
 <script>
@@ -78,6 +80,10 @@
   const safeDel = (k) => { try { localStorage.removeItem(k); } catch {} };
 
   $("key").value = safeGet(KEY) || "";
+
+  // The deploy workflow replaces the placeholder in the HTML with e.g. "v12 · a1b2c3d · 12 Dec 2026 20:15 UTC".
+  const ver = $("version");
+  ver.textContent = /^v\d/.test(ver.textContent.trim()) ? "Version " + ver.textContent.trim() : "Version: dev (local)";
 
   $("forget").onclick = () => {
     safeDel(KEY); safeDel(CACHE); $("key").value = "";

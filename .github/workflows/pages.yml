@@ -1,0 +1,53 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # needed to count commits for the version number
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test web code
+        run: node --test tests/web/core.test.js
+
+      - name: Stamp version into the page
+        run: |
+          # Semver comes from pyproject.toml (bump it by hand: patch = fix, minor = feature, major = breaking).
+          SEMVER="$(sed -nE 's/^version *= *"([^"]+)".*/\1/p' pyproject.toml | head -1)"
+          echo "$SEMVER" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' \
+            || { echo "pyproject.toml version '$SEMVER' is not MAJOR.MINOR.PATCH"; exit 1; }
+          # The commit id goes in as semver build metadata (+sha), so every deploy is distinguishable.
+          VERSION="v${SEMVER}+$(git rev-parse --short HEAD) · $(date -u +'%-d %b %Y %H:%M UTC')"
+          sed -i "s|__VERSION__|${VERSION}|" docs/index.html
+          grep -n 'id="version"' docs/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
