@@ -149,8 +149,11 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
           t.textContent = `TMDB lists: ${why.provider} (${label})`;
           meta.appendChild(t);
         }
-        if (direct && search) {
-          addLink(meta, search, "Search " + service);
+        const extras = [];
+        if (direct && search) extras.push({ label: "Search " + service, url: search });
+        if (service) extras.push(...C.serviceExtraLinks(service, f.title, region));
+        for (const x of extras) {
+          addLink(meta, x.url, x.label);
           meta.appendChild(document.createTextNode(" · "));
         }
         if (link) addLink(meta, link, "Where to watch");

@@ -161,3 +161,12 @@ test("Sky Cinema links search Sky programme pages and NOW via Google", () => {
   assert.strictEqual(decodeURIComponent(C.serviceSearchUrl("Sky Cinema", "Heat", "GB").split("q=")[1]),
     "(site:sky.com/watch/programme OR site:nowtv.com) Heat");
 });
+
+test("Sky Cinema gets extra Sky and NOW search links, others none", () => {
+  assert.deepStrictEqual(C.serviceExtraLinks("Sky Cinema", "Bring Her Back", "GB"), [
+    { label: "Search Sky", url: "https://www.sky.com/search?q=Bring%20Her%20Back" },
+    { label: "Search NOW", url: "https://www.nowtv.com/search?q=Bring%20Her%20Back" },
+  ]);
+  assert.deepStrictEqual(C.serviceExtraLinks("Sky Cinema", "Heat", "US"), []);
+  assert.deepStrictEqual(C.serviceExtraLinks("Netflix", "Heat", "GB"), []);
+});

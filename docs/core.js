@@ -192,6 +192,19 @@
     return build(encodeURIComponent(title));
   }
 
+  // Extra "Search ..." links shown under a film. Sky's and NOW's own search pages (addresses taken from a UK listing site, untested here).
+  const EXTRA_LINKS = {
+    "Sky Cinema": [
+      { label: "Search Sky", url: (q) => "https://www.sky.com/search?q=" + q },
+      { label: "Search NOW", url: (q) => "https://www.nowtv.com/search?q=" + q },
+    ],
+  };
+
+  function serviceExtraLinks(service, title, region) {
+    if (String(region || "").toUpperCase() !== "GB") return [];
+    return (EXTRA_LINKS[service] || []).map((l) => ({ label: l.label, url: l.url(encodeURIComponent(title)) }));
+  }
+
   // Lowercase, accent-free, hyphenated: "Drive-Away Dolls" -> "drive-away-dolls", "The Bride!" -> "the-bride".
   function slugify(title) {
     return String(title)
@@ -245,7 +258,7 @@
     }));
   }
 
-  const api = { SERVICES, INCLUDED, matchServices, matchDetails, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, serviceDirectUrl, slugify, safeTmdbLink };
+  const api = { SERVICES, INCLUDED, matchServices, matchDetails, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, serviceDirectUrl, serviceExtraLinks, slugify, safeTmdbLink };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WatchlistCore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
