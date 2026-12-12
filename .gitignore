@@ -11,3 +11,6 @@ dist/
 watchlist.csv
 free.md
 free.csv
+watchlist*.csv
+letterboxd-*.zip
+.DS_Store
