@@ -20,18 +20,23 @@
 
   const norm = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 
-  function matchServices(regionEntry, services = SERVICES) {
+  // Which of our services list this film as included, and which TMDB provider name and bucket said so.
+  function matchDetails(regionEntry, services = SERVICES) {
     const lookup = new Map();
     for (const [display, aliases] of Object.entries(services))
       for (const a of aliases) lookup.set(norm(a), display);
-    const found = new Set();
+    const found = new Map();
     for (const bucket of INCLUDED)
       for (const p of (regionEntry && regionEntry[bucket]) || []) {
         const d = lookup.get(norm(p.provider_name));
-        if (d) found.add(d);
+        if (d && !found.has(d)) found.set(d, { service: d, provider: p.provider_name, bucket });
       }
     const order = Object.keys(services);
-    return [...found].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    return [...found.values()].sort((x, y) => order.indexOf(x.service) - order.indexOf(y.service));
+  }
+
+  function matchServices(regionEntry, services = SERVICES) {
+    return matchDetails(regionEntry, services).map((d) => d.service);
   }
 
   // ---- CSV -----------------------------------------------------------
@@ -202,7 +207,8 @@
         if (id == null) results[i] = null;
         else {
           const entry = await client.regionProviders(id, region);
-          results[i] = { services: matchServices(entry, services), link: safeTmdbLink(entry.link) };
+          const details = matchDetails(entry, services);
+          results[i] = { services: details.map((d) => d.service), details, link: safeTmdbLink(entry.link) };
         }
         if (onProgress) onProgress(++done, films.length);
       }
@@ -212,11 +218,12 @@
     return films.map((film, i) => ({
       film,
       services: results[i] ? results[i].services : null,
+      details: results[i] ? results[i].details : [],
       link: results[i] ? results[i].link : null,
     }));
   }
 
-  const api = { SERVICES, INCLUDED, matchServices, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, safeTmdbLink };
+  const api = { SERVICES, INCLUDED, matchServices, matchDetails, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, safeTmdbLink };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WatchlistCore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

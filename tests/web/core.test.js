@@ -134,3 +134,11 @@ test("safeTmdbLink only trusts themoviedb.org links", () => {
   assert.strictEqual(C.safeTmdbLink("javascript:alert(1)"), null);
   assert.strictEqual(C.safeTmdbLink(undefined), null);
 });
+
+test("matchDetails reports which TMDB provider name and bucket matched", () => {
+  const entry = { free: [{ provider_name: "Channel 4" }], flatrate: [{ provider_name: "Netflix" }], rent: [{ provider_name: "Disney Plus" }] };
+  assert.deepStrictEqual(C.matchDetails(entry), [
+    { service: "Channel 4", provider: "Channel 4", bucket: "free" },
+    { service: "Netflix", provider: "Netflix", bucket: "flatrate" },
+  ]);
+});

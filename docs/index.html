@@ -117,7 +117,7 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
       const n = document.createElement("span"); n.className = "n"; n.textContent = items.length;
       s.appendChild(n); d.appendChild(s);
       const ul = document.createElement("ul");
-      for (const { film: f, link } of items) {
+      for (const { film: f, link, details } of items) {
         const li = document.createElement("li");
         const label = f.year ? `${f.title} (${f.year})` : f.title;
         const main = service ? C.serviceSearchUrl(service, f.title, region) : null;
@@ -125,6 +125,13 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
         else li.appendChild(document.createTextNode(label));
         const meta = document.createElement("div");
         meta.className = "links";
+        const why = service && (details || []).find((d) => d.service === service);
+        if (why) {
+          const label = { flatrate: "subscription", free: "free", ads: "free with ads" }[why.bucket] || why.bucket;
+          const t = document.createElement("div");
+          t.textContent = `TMDB lists: ${why.provider} (${label})`;
+          meta.appendChild(t);
+        }
         if (link) addLink(meta, link, "Where to watch");
         if (/^https:\/\//.test(f.uri || "")) {
           if (meta.childNodes.length) meta.appendChild(document.createTextNode(" · "));
