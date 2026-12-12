@@ -191,6 +191,27 @@
     return build(encodeURIComponent(title));
   }
 
+  // Lowercase, accent-free, hyphenated: "Drive-Away Dolls" -> "drive-away-dolls", "The Bride!" -> "the-bride".
+  function slugify(title) {
+    return String(title)
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/['\u2019]/g, "")
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  // Direct pages where the address pattern is known to work (checked by the owner for Channel 4).
+  const DIRECT_URLS = {
+    "Channel 4": (title) => "https://www.channel4.com/programmes/" + slugify(title),
+  };
+
+  function serviceDirectUrl(service, title, region) {
+    const build = DIRECT_URLS[service];
+    const slug = build ? slugify(title) : "";
+    if (!build || !slug || String(region || "").toUpperCase() !== "GB") return null;
+    return build(title);
+  }
+
   // TMDB's per-film "where to watch" page; only trust links on themoviedb.org.
   function safeTmdbLink(link) {
     return typeof link === "string" && /^https:\/\/www\.themoviedb\.org\//.test(link) ? link : null;
@@ -223,7 +244,7 @@
     }));
   }
 
-  const api = { SERVICES, INCLUDED, matchServices, matchDetails, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, safeTmdbLink };
+  const api = { SERVICES, INCLUDED, matchServices, matchDetails, parseCSV, parseWatchlist, readZipText, TMDB, TMDBError, checkFilms, serviceSearchUrl, serviceDirectUrl, slugify, safeTmdbLink };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WatchlistCore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

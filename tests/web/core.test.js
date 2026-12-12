@@ -142,3 +142,15 @@ test("matchDetails reports which TMDB provider name and bucket matched", () => {
     { service: "Netflix", provider: "Netflix", bucket: "flatrate" },
   ]);
 });
+
+test("slugify and Channel 4 direct links", () => {
+  assert.strictEqual(C.slugify("Drive-Away Dolls"), "drive-away-dolls");
+  assert.strictEqual(C.slugify("The Bride!"), "the-bride");
+  assert.strictEqual(C.slugify("Honey Don't!"), "honey-dont");
+  assert.strictEqual(C.slugify("Amélie"), "amelie");
+  assert.strictEqual(C.slugify("Fast & Furious"), "fast-and-furious");
+  assert.strictEqual(C.serviceDirectUrl("Channel 4", "Drive-Away Dolls", "GB"), "https://www.channel4.com/programmes/drive-away-dolls");
+  assert.strictEqual(C.serviceDirectUrl("Channel 4", "Drive-Away Dolls", "US"), null);
+  assert.strictEqual(C.serviceDirectUrl("Netflix", "Heat", "GB"), null);
+  assert.strictEqual(C.serviceDirectUrl("Channel 4", "!!!", "GB"), null);
+});
