@@ -51,8 +51,9 @@
   <p class="hint">Free at themoviedb.org → Settings → API. Either the API key or the read access token works.</p>
 
   <label for="file">Letterboxd export</label>
-  <input id="file" type="file" required>
-  <p class="hint">The .zip from Letterboxd (Settings → Data → Export), or its watchlist.csv. Read in your browser, never uploaded.</p>
+  <input id="file" type="file">
+  <p class="hint">The .zip from Letterboxd (Settings → Data → Export), or its watchlist.csv. Read in your browser, never uploaded. Its film list is remembered on this device so you don't need to choose it again.</p>
+  <p id="saved" class="hint" hidden></p>
 
   <div class="row">
     <div><label for="region">Region</label>
@@ -60,7 +61,7 @@
   </div>
 
   <button id="go" type="submit">Check my watchlist</button>
-  <button id="forget" class="link" type="button">Forget saved key and cache</button>
+  <button id="forget" class="link" type="button">Forget saved key, watchlist and cache</button>
 </form>
 
 <progress id="bar" hidden></progress>
@@ -72,7 +73,7 @@
 <p id="version">__VERSION__</p>
 Availability data from JustWatch via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 
-<script src="core.js"></script>
+<script src="core.js?v=__BUILD__"></script>
 <script>
 (() => {
   const C = window.WatchlistCore;
@@ -84,12 +85,26 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
 
   $("key").value = safeGet(KEY) || "";
 
+  const FILMS = "wl-uk-films";
+  const loadFilms = () => {
+    try {
+      const v = JSON.parse(safeGet(FILMS) || "null");
+      return v && Array.isArray(v.films) && v.films.length ? v : null;
+    } catch { return null; }
+  };
+  function showSaved() {
+    const v = loadFilms(), el = $("saved");
+    el.hidden = !v;
+    if (v) el.textContent = `Using your saved watchlist: ${v.films.length} films (saved ${new Date(v.savedAt).toLocaleDateString("en-GB")}). Choose a new file to replace it.`;
+  }
+  showSaved();
+
   // The deploy workflow replaces the placeholder in the HTML with e.g. "v12 · a1b2c3d · 12 Dec 2026 20:15 UTC".
   const ver = $("version");
   ver.textContent = /^v\d/.test(ver.textContent.trim()) ? "Version " + ver.textContent.trim() : "Version: dev (local)";
 
   $("forget").onclick = () => {
-    safeDel(KEY); safeDel(CACHE); $("key").value = "";
+    safeDel(KEY); safeDel(CACHE); safeDel(FILMS); $("key").value = ""; showSaved();
     $("error").textContent = ""; $("summary").textContent = "Saved key and cache cleared."; $("results").replaceChildren();
   };
 
@@ -166,13 +181,21 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
       const token = $("key").value.trim();
       const region = ($("region").value.trim() || "GB").toUpperCase();
       const file = $("file").files[0];
-      if (!file) throw new Error("Choose your Letterboxd export first.");
       safeSet(KEY, token);
 
-      const isZip = /\.zip$/i.test(file.name) || file.type === "application/zip";
-      const text = isZip ? await C.readZipText(await file.arrayBuffer()) : await file.text();
-      const films = C.parseWatchlist(text);
-      if (!films.length) throw new Error("No films found in that file.");
+      let films;
+      if (file) {
+        const isZip = /\.zip$/i.test(file.name) || file.type === "application/zip";
+        const text = isZip ? await C.readZipText(await file.arrayBuffer()) : await file.text();
+        films = C.parseWatchlist(text);
+        if (!films.length) throw new Error("No films found in that file.");
+        safeSet(FILMS, JSON.stringify({ savedAt: Date.now(), films }));
+        showSaved();
+      } else {
+        const saved = loadFilms();
+        if (!saved) throw new Error("Choose your Letterboxd export first.");
+        films = saved.films;
+      }
 
       let cache; try { cache = JSON.parse(safeGet(CACHE) || "null") || undefined; } catch { cache = undefined; }
       const client = new C.TMDB(token, { cache, onSave: () => safeSet(CACHE, JSON.stringify(client.cache)) });
@@ -189,6 +212,9 @@ Availability data from JustWatch via TMDB. This product uses the TMDB API but is
       go.disabled = false; bar.hidden = true;
     }
   });
+
+  // Saved key + saved watchlist: check straight away (lookups are cached, so refreshes are quick).
+  if ($("key").value.trim() && loadFilms()) $("form").requestSubmit();
 })();
 </script>
 </body>
