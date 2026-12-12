@@ -126,7 +126,7 @@
     go.disabled = true; bar.hidden = false; bar.removeAttribute("value");
     try {
       const token = $("key").value.trim();
-      const region = ($("region").value.trim() || "GB").toUpperCase();
+      const region = "GB"; // UK only
       const file = $("file").files[0];
       safeSet(KEY, token);
 
