@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "letterboxd-watchlist-uk"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find which films on your Letterboxd watchlist are included on UK streaming services."
 readme = "README.md"
 requires-python = ">=3.10"
