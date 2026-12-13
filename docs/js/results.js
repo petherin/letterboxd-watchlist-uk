@@ -1,6 +1,6 @@
 // Turning check results into groups and into a plain-text summary.
 
-import { SERVICES } from "./services.js?v=__BUILD__";
+import { SERVICES, SERVICE_NOTES } from "./services.js?v=__BUILD__";
 
 const byTitle = (a, b) => a.film.title.localeCompare(b.film.title);
 
@@ -21,6 +21,7 @@ export function formatResultsText(rows, total) {
   const lines = [`Films from my watchlist included on UK streaming (${availableRows(rows).length} of ${total})`];
   for (const { service, items } of groupByService(rows)) {
     lines.push("", `${service} (${items.length})`);
+    if (SERVICE_NOTES[service]) lines.push(`(${SERVICE_NOTES[service]})`);
     for (const { film } of items) lines.push(`- ${film.year ? `${film.title} (${film.year})` : film.title}`);
   }
   lines.push("", "Availability from JustWatch via TMDB.");

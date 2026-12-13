@@ -2,6 +2,7 @@
 
 import { groupByService } from "./results.js?v=__BUILD__";
 import { serviceLinks } from "./links.js?v=__BUILD__";
+import { SERVICE_NOTES } from "./services.js?v=__BUILD__";
 
 const BUCKET_LABELS = { flatrate: "subscription", free: "free", ads: "free with ads" };
 
@@ -52,10 +53,9 @@ function filmRow({ film, link, details }, service) {
 function section(title, rows, service, { open = true } = {}) {
   const box = el("details");
   box.open = open;
-  box.append(
-    el("summary", "", title, el("span", "n", String(rows.length))),
-    el("ul", "", ...rows.map((row) => filmRow(row, service))),
-  );
+  box.append(el("summary", "", title, el("span", "n", String(rows.length))));
+  if (service && SERVICE_NOTES[service]) box.append(el("p", "note", SERVICE_NOTES[service]));
+  box.append(el("ul", "", ...rows.map((row) => filmRow(row, service))));
   return box;
 }
 

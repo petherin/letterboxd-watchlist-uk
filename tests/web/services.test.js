@@ -39,6 +39,18 @@ test("matchDetails reports which TMDB provider name and bucket matched", () => {
   ]);
 });
 
+test("MUBI matches its own listing but not the MUBI Amazon Channel add-on", () => {
+  assert.deepStrictEqual(matchServices({ flatrate: [{ provider_name: "MUBI" }] }), ["MUBI"]);
+  assert.deepStrictEqual(matchServices({ flatrate: [{ provider_name: "MUBI Amazon Channel" }] }), []);
+});
+
+test("Paramount+ plan names match, but its Amazon and Apple TV channel add-ons do not", () => {
+  for (const name of ["Paramount Plus", "Paramount Plus Premium", "Paramount Plus Basic with Ads"])
+    assert.deepStrictEqual(matchServices({ flatrate: [{ provider_name: name }] }), ["Paramount+"], name);
+  for (const name of ["Paramount+ Amazon Channel", "Paramount Plus Apple TV Channel"])
+    assert.deepStrictEqual(matchServices({ flatrate: [{ provider_name: name }] }), [], name);
+});
+
 test("matching ignores case and extra spaces in provider names", () => {
   assert.deepStrictEqual(matchServices({ flatrate: [{ provider_name: "  BBC   iPlayer " }] }), ["BBC iPlayer"]);
 });

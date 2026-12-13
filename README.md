@@ -1,6 +1,6 @@
 # letterboxd-watchlist-uk
 
-A web page that shows which films on your Letterboxd watchlist are included on UK streaming services: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disney+, Apple TV, Amazon Prime, Paramount+ and Netflix.**
+A web page that shows which films on your Letterboxd watchlist are included on UK streaming services: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disney+, Apple TV, Amazon Prime, Paramount+, Netflix and MUBI.**
 
 "Free to watch" means free or included in a subscription you already have. Rent, buy and add-on channels are ignored.
 
@@ -27,6 +27,7 @@ The page sets a Content-Security-Policy: scripts only from this site, and networ
 ## Notes
 
 - Streaming names change. If a service never shows up, add the name TMDB uses to the aliases in `docs/js/services.js`.
+- MUBI rotates its catalogue daily and its own search can show films that have left the service, so check a film is still there. The MUBI search link is an untested guess.
 - Sky Cinema appears as "Sky Go" on TMDB, which also covers non-Cinema content, so Sky results are approximate.
 
 ## Development

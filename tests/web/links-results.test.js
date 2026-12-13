@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import { slugify, serviceLinks, safeTmdbLink } from "../../docs/js/links.js";
 import { groupByService, availableRows, formatResultsText } from "../../docs/js/results.js";
-import { SERVICES } from "../../docs/js/services.js";
+import { SERVICES, SERVICE_NOTES } from "../../docs/js/services.js";
 
 test("slugify", () => {
   assert.strictEqual(slugify("Drive-Away Dolls"), "drive-away-dolls");
@@ -20,6 +20,21 @@ test("every service has a search link, with the title URI-encoded", () => {
   }
   assert.strictEqual(serviceLinks("Netflix", "Hello, World & Co").main, "https://www.netflix.com/search?q=Hello%2C%20World%20%26%20Co");
   assert.strictEqual(serviceLinks("Nope", "Heat"), null);
+});
+
+test("MUBI gets a search link and a caveat note", () => {
+  assert.deepStrictEqual(serviceLinks("MUBI", "Perfect Days"), {
+    main: "https://mubi.com/en/search/films?query=Perfect%20Days",
+    fallback: null,
+  });
+  assert.match(SERVICE_NOTES["MUBI"], /isn't on the service|aren't on the service/);
+  assert.deepStrictEqual(Object.keys(SERVICE_NOTES).filter((s) => !(s in SERVICES)), [], "notes only for known services");
+});
+
+test("the share text carries a service's caveat note", () => {
+  const rows = [{ film: { title: "Perfect Days", year: 2023, uri: "" }, found: true, services: ["MUBI"], details: [], link: null }];
+  const text = formatResultsText(rows, 1);
+  assert.ok(text.includes("MUBI (1)\n(" + SERVICE_NOTES["MUBI"] + ")\n- Perfect Days (2023)"), text);
 });
 
 test("Channel 4 links straight to the programme page, with a search fallback", () => {

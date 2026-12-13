@@ -11,8 +11,15 @@ export const SERVICES = {
   "Disney+": ["disney plus", "disney+"],
   "Apple TV": ["apple tv plus", "apple tv+", "apple tv"],
   "Amazon Prime": ["amazon prime video", "amazon prime video with ads", "prime video"],
-  "Paramount+": ["paramount plus", "paramount+"],
+  // The plan names are Paramount+'s own tiers (JustWatch lists them in some regions); the "... Amazon/Apple TV Channel" add-ons are not.
+  "Paramount+": ["paramount plus", "paramount+", "paramount plus premium", "paramount plus basic with ads"],
   "Netflix": ["netflix", "netflix standard with ads", "netflix basic with ads"],
+  "MUBI": ["mubi"],
+};
+
+// Shown with a service's results when its data needs a caveat.
+export const SERVICE_NOTES = {
+  "MUBI": "MUBI adds and removes a film every day, and its own search can list films that aren't on the service right now. Check a film is currently available before you plan to watch it.",
 };
 
 // TMDB buckets that mean "no payment beyond a subscription". "rent" and "buy" are deliberately left out.

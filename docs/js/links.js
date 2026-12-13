@@ -21,6 +21,8 @@ const SEARCH_URLS = {
   "Amazon Prime": (q) => "https://www.amazon.co.uk/s?i=instant-video&k=" + q,
   "Paramount+": (q) => "https://www.paramountplus.com/gb/search/?q=" + q,
   "Netflix": (q) => "https://www.netflix.com/search?q=" + q,
+  // Untested guess at MUBI's search address. MUBI's search also lists films that have left the service.
+  "MUBI": (q) => "https://mubi.com/en/search/films?query=" + q,
 };
 
 // Direct film pages, where the address follows the title. They take the title's slug.
