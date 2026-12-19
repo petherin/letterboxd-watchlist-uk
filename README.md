@@ -1,6 +1,6 @@
 # letterboxd-watchlist-uk
 
-A web page that shows which films on your Letterboxd watchlist are included on UK streaming services: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disney+, Apple TV, Amazon Prime, Paramount+, Netflix and MUBI.**
+A web page that shows which films on your Letterboxd watchlist are included on UK streaming services, and suggests more films like them: **BBC iPlayer, ITVX, Channel 4, Sky Cinema, Disney+, Apple TV, Amazon Prime, Paramount+, Netflix and MUBI.**
 
 "Free to watch" means free or included in a subscription you already have. Rent, buy and add-on channels are ignored.
 
@@ -11,6 +11,8 @@ A web page that shows which films on your Letterboxd watchlist are included on U
 3. Open the site, paste your TMDB key once, choose the export and tap **Check my watchlist**.
 
 Your export is read in your browser and never uploaded. The TMDB key is saved only in your browser's storage, never in this repo. **Share results** (or **Copy as text**) sends a plain list of the matching films, with no key, file or account details, so it's safe to pass on. Each film links to its service's search page (UK sites, best effort), TMDB's "Where to watch" page, and its Letterboxd page.
+
+**Recommend films like these** appears after a check. It asks TMDB which films are similar to each film on your watchlist, ranks the ones that come up most often (leaving out anything already on your watchlist, and films with few or low ratings), and shows those that are included on your services, each with the watchlist films that led to it. It only knows what your watchlist says, not what you've watched or rated. If a film is included on more than one service, it is listed under each and marked as a duplicate.
 
 ## Hosting your own copy
 
@@ -41,6 +43,7 @@ No build step and no dependencies: the app is plain ES modules in `docs/js/`.
 | `tmdb.js` | TMDB client with a cache |
 | `check.js` | Checks a whole watchlist against TMDB |
 | `links.js` | Where each film's links go |
+| `recommend.js` | Suggests films similar to your watchlist that are on your services |
 | `results.js` | Grouping by service and the plain-text share summary |
 | `render.js` | Draws the results |
 | `storage.js` | What the site remembers on the device |

@@ -29,7 +29,7 @@
   .row { display:flex; gap:10px; } .row > * { flex:1; }
   progress { width:100%; height:10px; margin-top:1em; accent-color:var(--accent); }
   #error { color:var(--err); margin-top:1em; font-weight:600; }
-  #summary { font-weight:700; margin:1.4em 0 .6em; }
+  #summary, #recssummary { font-weight:700; margin:1.4em 0 .6em; }
   details { background:var(--card); border-radius:12px; margin:8px 0; padding:0 14px; }
   summary { padding:.8em 0; font-weight:600; cursor:pointer; }
   summary .n { float:right; color:var(--muted); font-weight:400; }
@@ -74,6 +74,9 @@
   <button id="copy" type="button" class="secondary">Copy as text</button>
 </div>
 <div id="results"></div>
+<button id="recommend" type="button" class="secondary" hidden>Recommend films like these</button>
+<div id="recssummary"></div>
+<div id="recs"></div>
 
 <footer>
 <p id="version">__VERSION__</p>

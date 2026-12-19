@@ -5,6 +5,7 @@ import { readWatchlistFile } from "./watchlist.js?v=__BUILD__";
 import { TMDB } from "./tmdb.js?v=__BUILD__";
 import { checkFilms } from "./check.js?v=__BUILD__";
 import { availableRows, duplicateRows, formatResultsText } from "./results.js?v=__BUILD__";
+import { recommendFilms } from "./recommend.js?v=__BUILD__";
 import { renderResults } from "./render.js?v=__BUILD__";
 import * as storage from "./storage.js?v=__BUILD__";
 
@@ -13,9 +14,11 @@ const els = {
   form: $("form"), key: $("key"), file: $("file"), go: $("go"), forget: $("forget"),
   bar: $("bar"), error: $("error"), summary: $("summary"), saved: $("saved"), results: $("results"),
   actions: $("actions"), share: $("share"), copy: $("copy"), version: $("version"),
+  recommend: $("recommend"), recssummary: $("recssummary"), recs: $("recs"),
 };
 
 let shareText = "";
+let lastRows = [];
 
 // ---- Small helpers for what's on screen --------------------------------------
 
@@ -45,6 +48,10 @@ function clearOutput() {
   els.summary.textContent = "";
   els.results.replaceChildren();
   els.actions.hidden = true;
+  els.recommend.hidden = true;
+  els.recssummary.textContent = "";
+  els.recs.replaceChildren();
+  lastRows = [];
 }
 
 function showError(message) {
@@ -60,6 +67,8 @@ function showResults(rows, total) {
   shareText = formatResultsText(rows, total);
   els.share.hidden = !navigator.share;
   els.actions.hidden = false;
+  lastRows = rows;
+  els.recommend.hidden = !rows.some((row) => row.found);
 }
 
 // ---- The check ------------------------------------------------------------
@@ -84,6 +93,26 @@ function createClient(token) {
     onSave: () => storage.saveTmdbCache(client.cache),
   });
   return client;
+}
+
+async function runRecommend() {
+  els.recommend.disabled = true;
+  els.error.textContent = "";
+  els.recs.replaceChildren();
+  try {
+    const rows = await recommendFilms(lastRows, createClient(els.key.value.trim()), SERVICES, (phase, done, total) => {
+      els.recssummary.textContent = phase === "similar" ? `Finding similar films ${done} / ${total}…` : `Checking where they are ${done} / ${total}…`;
+    });
+    renderResults(els.recs, rows, { showNotFound: false });
+    els.recssummary.textContent = rows.length > 0
+      ? `${rows.length} films you might like, all included on your services.`
+      : "No recommendations on your services right now.";
+  } catch (error) {
+    els.recssummary.textContent = "";
+    els.error.textContent = error.message || String(error);
+  } finally {
+    els.recommend.disabled = false;
+  }
 }
 
 async function runCheck() {
@@ -156,6 +185,7 @@ showSavedNote();
 
 els.form.addEventListener("submit", (event) => { event.preventDefault(); runCheck(); });
 els.forget.addEventListener("click", forgetEverything);
+els.recommend.addEventListener("click", runRecommend);
 els.share.addEventListener("click", shareResults);
 els.copy.addEventListener("click", copyResults);
 

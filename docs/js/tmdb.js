@@ -4,6 +4,7 @@ import { REGION } from "./services.js?v=__BUILD__";
 
 const API = "https://api.themoviedb.org/3";
 const PROVIDER_TTL_MS = 24 * 3600 * 1000; // availability changes, so re-check daily
+const RECS_TTL_MS = 7 * 24 * 3600 * 1000; // similar-film lists change slowly
 const MAX_ATTEMPTS = 4;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -13,13 +14,13 @@ export class TMDBError extends Error {}
 export class TMDB {
   /**
    * @param token  v4 read access token (starts "eyJ") or v3 API key
-   * @param cache  { ids, providers } from an earlier run (same shape as `client.cache`)
+   * @param cache  { ids, providers, recs } from an earlier run (same shape as `client.cache`)
    * @param onSave called by save(), so the caller can persist `client.cache`
    */
   constructor(token, { fetchImpl, cache, onSave } = {}) {
     this.token = token.trim();
     this.fetch = fetchImpl || ((...args) => globalThis.fetch(...args));
-    this.cache = { ids: {}, providers: {}, ...cache };
+    this.cache = { ids: {}, providers: {}, recs: {}, ...cache };
     this.onSave = onSave || (() => {});
   }
 
@@ -76,4 +77,21 @@ export class TMDB {
     this.cache.providers[key] = { at: Date.now(), data };
     return data;
   }
+
+  /**
+   * Films TMDB says are similar to this one (first page), as [{ id, title, year, rating, votes }], cached for a week.
+   * Stored as compact arrays because the cache lives in localStorage.
+   */
+  async recommendations(movieId) {
+    const hit = this.cache.recs[movieId];
+    if (hit && Date.now() - hit.at < RECS_TTL_MS) return hit.data.map(unpackRec);
+    const { results } = await this.get(`/movie/${movieId}/recommendations`);
+    const data = (results || []).map((r) => [
+      r.id, r.title || "", parseInt((r.release_date || "").slice(0, 4), 10) || null, r.vote_average || 0, r.vote_count || 0,
+    ]);
+    this.cache.recs[movieId] = { at: Date.now(), data };
+    return data.map(unpackRec);
+  }
 }
+
+const unpackRec = ([id, title, year, rating, votes]) => ({ id, title, year, rating, votes });
