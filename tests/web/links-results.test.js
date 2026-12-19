@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert";
 import { slugify, serviceLinks, safeTmdbLink } from "../../docs/js/links.js";
-import { groupByService, availableRows, formatResultsText } from "../../docs/js/results.js";
+import { groupByService, availableRows, duplicateRows, alsoOn, formatResultsText } from "../../docs/js/results.js";
 import { SERVICES, SERVICE_NOTES } from "../../docs/js/services.js";
 
 test("slugify", () => {
@@ -87,10 +87,19 @@ test("formatResultsText lists films by service and leaves out unmatched films an
     text,
     [
       "Films from my watchlist included on UK streaming (2 of 4)",
-      "", "BBC iPlayer (1)", "- Heat (1995)",
-      "", "Netflix (2)", "- Alien", "- Heat (1995)",
+      "", "BBC iPlayer (1)", "- Heat (1995) [also on Netflix]",
+      "", "Netflix (2)", "- Alien", "- Heat (1995) [also on BBC iPlayer]",
+      "", "1 film is on more than one service, so listed more than once.",
       "", "Availability from JustWatch via TMDB.",
     ].join("\n"),
   );
   assert.ok(!text.includes("boxd.it") && !text.includes("Nothing") && !text.includes("Unknown"));
+});
+
+test("alsoOn and duplicateRows spot films on more than one service", () => {
+  const heat = rows[0];
+  assert.deepStrictEqual(alsoOn(heat, "Netflix"), ["BBC iPlayer"]);
+  assert.deepStrictEqual(alsoOn(heat, "BBC iPlayer"), ["Netflix"]);
+  assert.deepStrictEqual(alsoOn(rows[1], "Netflix"), []);
+  assert.deepStrictEqual(duplicateRows(rows).map((r) => r.film.title), ["Heat"]);
 });

@@ -4,7 +4,7 @@ import { SERVICES } from "./services.js?v=__BUILD__";
 import { readWatchlistFile } from "./watchlist.js?v=__BUILD__";
 import { TMDB } from "./tmdb.js?v=__BUILD__";
 import { checkFilms } from "./check.js?v=__BUILD__";
-import { availableRows, formatResultsText } from "./results.js?v=__BUILD__";
+import { availableRows, duplicateRows, formatResultsText } from "./results.js?v=__BUILD__";
 import { renderResults } from "./render.js?v=__BUILD__";
 import * as storage from "./storage.js?v=__BUILD__";
 
@@ -54,7 +54,9 @@ function showError(message) {
 
 function showResults(rows, total) {
   renderResults(els.results, rows);
-  els.summary.textContent = `${availableRows(rows).length} of ${total} films are included on your services.`;
+  const duplicates = duplicateRows(rows).length;
+  const dupNote = duplicates > 0 ? ` ${duplicates} ${duplicates === 1 ? "is" : "are"} on more than one service, so appear${duplicates === 1 ? "s" : ""} in several lists (marked "Duplicate").` : "";
+  els.summary.textContent = `${availableRows(rows).length} of ${total} films are included on your services.${dupNote}`;
   shareText = formatResultsText(rows, total);
   els.share.hidden = !navigator.share;
   els.actions.hidden = false;

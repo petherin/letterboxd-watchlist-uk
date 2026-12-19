@@ -14,6 +14,14 @@ export function groupByService(rows, services = SERVICES) {
     .filter((group) => group.items.length > 0);
 }
 
+/** The other services (besides `service`) that include this film, in the order of SERVICES. */
+export function alsoOn(row, service, services = SERVICES) {
+  return Object.keys(services).filter((name) => name !== service && row.services.includes(name));
+}
+
+/** Rows that more than one of our services include. */
+export const duplicateRows = (rows) => rows.filter((r) => r.services.length > 1);
+
 /**
  * Plain text for sharing: film titles only, so no key, file, links or account details leave the device.
  */
@@ -22,8 +30,15 @@ export function formatResultsText(rows, total) {
   for (const { service, items } of groupByService(rows)) {
     lines.push("", `${service} (${items.length})`);
     if (SERVICE_NOTES[service]) lines.push(`(${SERVICE_NOTES[service]})`);
-    for (const { film } of items) lines.push(`- ${film.year ? `${film.title} (${film.year})` : film.title}`);
+    for (const row of items) {
+      const { film } = row;
+      const others = alsoOn(row, service);
+      const duplicate = others.length > 0 ? ` [also on ${others.join(", ")}]` : "";
+      lines.push(`- ${film.year ? `${film.title} (${film.year})` : film.title}${duplicate}`);
+    }
   }
+  const duplicates = duplicateRows(rows).length;
+  if (duplicates > 0) lines.push("", `${duplicates} ${duplicates === 1 ? "film is" : "films are"} on more than one service, so listed more than once.`);
   lines.push("", "Availability from JustWatch via TMDB.");
   return lines.join("\n");
 }

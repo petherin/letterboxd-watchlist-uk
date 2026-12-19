@@ -1,6 +1,6 @@
 // Drawing the results. Film titles and links are only ever inserted as text or as vetted https links, never as HTML.
 
-import { groupByService } from "./results.js?v=__BUILD__";
+import { groupByService, alsoOn } from "./results.js?v=__BUILD__";
 import { serviceLinks } from "./links.js?v=__BUILD__";
 import { SERVICE_NOTES } from "./services.js?v=__BUILD__";
 
@@ -30,11 +30,16 @@ function anchor(href, text, className) {
 const separatedByDots = (nodes) => nodes.flatMap((node, i) => (i === 0 ? [node] : [" · ", node]));
 
 /** One film: its title (linking to the service), what TMDB said, and small links underneath. */
-function filmRow({ film, link, details }, service) {
+function filmRow(row, service) {
+  const { film, link, details } = row;
   const links = service ? serviceLinks(service, film.title) : null;
-  const row = el("li", "", links ? anchor(links.main, filmLabel(film), "main") : filmLabel(film));
+  const item = el("li", "", links ? anchor(links.main, filmLabel(film), "main") : filmLabel(film));
+
+  const others = service ? alsoOn(row, service) : [];
+  if (others.length > 0) item.classList.add("dup");
 
   const meta = el("div", "links");
+  if (others.length > 0) meta.append(el("div", "dup-note", `Duplicate: also on ${others.join(", ")}`));
   const why = service ? details.find((d) => d.service === service) : null;
   if (why) meta.append(el("div", "", `TMDB lists: ${why.provider} (${BUCKET_LABELS[why.bucket] || why.bucket})`));
 
@@ -45,8 +50,8 @@ function filmRow({ film, link, details }, service) {
   ].filter(Boolean);
   meta.append(...separatedByDots(smallLinks));
 
-  if (meta.childNodes.length > 0) row.append(meta);
-  return row;
+  if (meta.childNodes.length > 0) item.append(meta);
+  return item;
 }
 
 /** A collapsible group of films. `service` is null for films with no service (the "not matched" group). */
