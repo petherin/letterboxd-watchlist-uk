@@ -5,6 +5,7 @@ import { readWatchlistFile } from "./watchlist.js?v=__BUILD__";
 import { TMDB } from "./tmdb.js?v=__BUILD__";
 import { checkFilms } from "./check.js?v=__BUILD__";
 import { availableRows, duplicateRows, formatResultsText } from "./results.js?v=__BUILD__";
+import { loadOffers } from "./offers.js?v=__BUILD__";
 import { renderResults } from "./render.js?v=__BUILD__";
 import * as storage from "./storage.js?v=__BUILD__";
 
@@ -16,6 +17,7 @@ const els = {
 };
 
 let shareText = "";
+const offersReady = loadOffers(); // never rejects: no offers is fine
 
 // ---- Small helpers for what's on screen --------------------------------------
 
@@ -52,8 +54,8 @@ function showError(message) {
   els.summary.textContent = "";
 }
 
-function showResults(rows, total) {
-  renderResults(els.results, rows);
+function showResults(rows, total, offers) {
+  renderResults(els.results, rows, offers);
   const duplicates = duplicateRows(rows).length;
   const dupNote = duplicates > 0 ? ` ${duplicates} ${duplicates === 1 ? "is" : "are"} on more than one service, so appear${duplicates === 1 ? "s" : ""} in several lists (marked "Duplicate").` : "";
   els.summary.textContent = `${availableRows(rows).length} of ${total} films are included on your services.${dupNote}`;
@@ -100,7 +102,7 @@ async function runCheck() {
       els.bar.value = done;
       els.summary.textContent = `Checking ${done} / ${total}…`;
     });
-    showResults(rows, films.length);
+    showResults(rows, films.length, await offersReady);
   } catch (error) {
     showError(error.message || String(error));
   } finally {

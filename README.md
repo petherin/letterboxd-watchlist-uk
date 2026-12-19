@@ -28,6 +28,7 @@ The page sets a Content-Security-Policy: scripts only from this site, and networ
 
 - Streaming names change. If a service never shows up, add the name TMDB uses to the aliases in `docs/js/services.js`.
 - MUBI rotates its catalogue daily and its own search can show films that have left the service, so check a film is still there. The MUBI search link is an untested guess.
+- Sign-up offers live in `docs/offers.json`. For each service the page shows the best offer that is valid today (longest free trial, then lowest price, open to everyone) and shows nothing if there isn't one. An offer disappears by itself once its optional `until` date passes, or 60 days after its `checked` date, so re-check and update `checked` to keep one showing. Only offers published on the service's own site belong there. The page can't look offers up live: browsers can't read other sites' pages, and the Content-Security-Policy only allows this site and TMDB.
 - Sky Cinema appears as "Sky Go" on TMDB, which also covers non-Cinema content, so Sky results are approximate.
 
 ## Development
@@ -41,6 +42,7 @@ No build step and no dependencies: the app is plain ES modules in `docs/js/`.
 | `tmdb.js` | TMDB client with a cache |
 | `check.js` | Checks a whole watchlist against TMDB |
 | `links.js` | Where each film's links go |
+| `offers.js` | Picks the best valid offer for each service from `offers.json` |
 | `results.js` | Grouping by service and the plain-text share summary |
 | `render.js` | Draws the results |
 | `storage.js` | What the site remembers on the device |
