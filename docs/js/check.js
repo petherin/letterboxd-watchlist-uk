@@ -6,7 +6,7 @@ import { safeTmdbLink } from "./links.js?v=__BUILD__";
 const DEFAULT_CONCURRENCY = 6;
 
 /** Run `fn` over `items`, at most `limit` at a time, keeping results in order. */
-export async function mapWithLimit(items, limit, fn, onEachDone) {
+async function mapWithLimit(items, limit, fn, onEachDone) {
   const results = new Array(items.length);
   let next = 0;
   let done = 0;
@@ -23,16 +23,16 @@ export async function mapWithLimit(items, limit, fn, onEachDone) {
 
 /**
  * One result per film:
- *   { film, id, found, services, details, link }
+ *   { film, found, services, details, link }
  * `found` is false when TMDB doesn't know the film. Otherwise `services` lists the services that
  * include it (possibly none), `details` says which TMDB provider/bucket matched, `link` is TMDB's page.
  */
 async function checkFilm(film, client, services) {
   const movieId = await client.findMovieId(film.title, film.year);
-  if (movieId == null) return { film, id: null, found: false, services: [], details: [], link: null };
+  if (movieId == null) return { film, found: false, services: [], details: [], link: null };
   const entry = await client.regionProviders(movieId);
   const details = matchDetails(entry, services);
-  return { film, id: movieId, found: true, services: details.map((d) => d.service), details, link: safeTmdbLink(entry.link) };
+  return { film, found: true, services: details.map((d) => d.service), details, link: safeTmdbLink(entry.link) };
 }
 
 export async function checkFilms(films, client, services, onProgress, concurrency = DEFAULT_CONCURRENCY) {

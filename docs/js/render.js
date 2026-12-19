@@ -40,7 +40,6 @@ function filmRow(row, service) {
 
   const meta = el("div", "links");
   if (others.length > 0) meta.append(el("div", "dup-note", `Duplicate: also on ${others.join(", ")}`));
-  if (row.because && row.because.length > 0) meta.append(el("div", "", `Because you want to watch: ${row.because.join(", ")}`));
   const why = service ? details.find((d) => d.service === service) : null;
   if (why) meta.append(el("div", "", `TMDB lists: ${why.provider} (${BUCKET_LABELS[why.bucket] || why.bucket})`));
 
@@ -66,9 +65,9 @@ function section(title, rows, service, { open = true } = {}) {
 }
 
 /** Replace the contents of `container` with the results: one group per service, then films TMDB couldn't match. */
-export function renderResults(container, rows, { showNotFound = true } = {}) {
+export function renderResults(container, rows) {
   const sections = groupByService(rows).map(({ service, items }) => section(service, items, service));
   const notFound = rows.filter((row) => !row.found);
-  if (showNotFound && notFound.length > 0) sections.push(section("Not matched on TMDB", notFound, null, { open: false }));
+  if (notFound.length > 0) sections.push(section("Not matched on TMDB", notFound, null, { open: false }));
   container.replaceChildren(...sections);
 }
