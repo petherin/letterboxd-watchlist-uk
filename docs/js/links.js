@@ -54,3 +54,8 @@ export function serviceLinks(service, title) {
 export function safeTmdbLink(link) {
   return typeof link === "string" && /^https:\/\/www\.themoviedb\.org\//.test(link) ? link : null;
 }
+
+/** A TMDB poster image address from a poster file name, or null if it isn't a plain file name. */
+export function posterUrl(path, size = "w92") {
+  return /^\/[\w-]+\.(jpg|png)$/.test(path || "") ? `https://image.tmdb.org/t/p/${size}${path}` : null;
+}

@@ -1,7 +1,7 @@
 // Drawing the results. Film titles and links are only ever inserted as text or as vetted https links, never as HTML.
 
 import { groupByService, alsoOn } from "./results.js?v=__BUILD__";
-import { serviceLinks } from "./links.js?v=__BUILD__";
+import { serviceLinks, posterUrl } from "./links.js?v=__BUILD__";
 import { SERVICE_NOTES } from "./services.js?v=__BUILD__";
 
 const BUCKET_LABELS = { flatrate: "subscription", free: "free", ads: "free with ads" };
@@ -29,11 +29,26 @@ function anchor(href, text, className) {
 /** [a, b, c] -> [a, " · ", b, " · ", c] */
 const separatedByDots = (nodes) => nodes.flatMap((node, i) => (i === 0 ? [node] : [" · ", node]));
 
+/** The poster as a small image, or an empty box of the same size so titles line up. Never fails the page if the image won't load. */
+function thumbnail(poster) {
+  const url = posterUrl(poster);
+  if (!url) return el("div", "thumb");
+  const img = el("img", "thumb");
+  img.src = url;
+  img.alt = "";
+  img.width = 46;
+  img.height = 69;
+  img.loading = "lazy";
+  img.addEventListener("error", () => img.replaceWith(el("div", "thumb")));
+  return img;
+}
+
 /** One film: its title (linking to the service), what TMDB said, and small links underneath. */
 function filmRow(row, service) {
   const { film, link, details } = row;
   const links = service ? serviceLinks(service, film.title) : null;
-  const item = el("li", "", links ? anchor(links.main, filmLabel(film), "main") : filmLabel(film));
+  const body = el("div", "body", links ? anchor(links.main, filmLabel(film), "main") : filmLabel(film));
+  const item = el("li", "film", thumbnail(row.poster), body);
 
   const others = service ? alsoOn(row, service) : [];
   if (others.length > 0) item.classList.add("dup");
@@ -50,7 +65,7 @@ function filmRow(row, service) {
   ].filter(Boolean);
   meta.append(...separatedByDots(smallLinks));
 
-  if (meta.childNodes.length > 0) item.append(meta);
+  if (meta.childNodes.length > 0) body.append(meta);
   return item;
 }
 

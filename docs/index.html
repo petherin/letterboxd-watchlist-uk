@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.themoviedb.org; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src https://image.tmdb.org; connect-src https://api.themoviedb.org; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14181c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -33,7 +33,10 @@
   details { background:var(--card); border-radius:12px; margin:8px 0; padding:0 14px; }
   summary { padding:.8em 0; font-weight:600; cursor:pointer; }
   summary .n { float:right; color:var(--muted); font-weight:400; }
-  ul { margin:0; padding:0 0 .8em 1.1em; } li { margin:.25em 0; }
+  ul { margin:0; padding:0 0 .8em; list-style:none; } li { margin:.25em 0; }
+  li.film { display:flex; gap:12px; align-items:flex-start; margin:.6em 0; }
+  li.film .body { flex:1; min-width:0; }
+  .thumb { flex:none; width:46px; height:69px; border-radius:4px; background:var(--border); object-fit:cover; }
   a { color:var(--accent); }
   .note { margin:0 0 .6em; padding:.5em .7em; border-left:3px solid var(--accent); color:var(--muted); font-size:.85rem; }
   li a.main { font-weight:600; }

@@ -13,13 +13,13 @@ export class TMDBError extends Error {}
 export class TMDB {
   /**
    * @param token  v4 read access token (starts "eyJ") or v3 API key
-   * @param cache  { ids, providers } from an earlier run (same shape as `client.cache`)
+   * @param cache  { ids, providers, posters } from an earlier run (same shape as `client.cache`)
    * @param onSave called by save(), so the caller can persist `client.cache`
    */
   constructor(token, { fetchImpl, cache, onSave } = {}) {
     this.token = token.trim();
     this.fetch = fetchImpl || ((...args) => globalThis.fetch(...args));
-    this.cache = { ids: {}, providers: {}, ...cache };
+    this.cache = { ids: {}, providers: {}, posters: {}, ...cache };
     this.onSave = onSave || (() => {});
   }
 
@@ -56,14 +56,25 @@ export class TMDB {
     let { results } = await this.get("/search/movie", { query: title, year: year || "" });
     if (!results.length && year) ({ results } = await this.get("/search/movie", { query: title })); // year may be off
     if (!results.length) return null;
+    let pick = results[0];
     if (year) {
       const closeInYear = results.find((r) => {
         const released = parseInt((r.release_date || "").slice(0, 4), 10);
         return !isNaN(released) && Math.abs(released - year) <= 1;
       });
-      if (closeInYear) return closeInYear.id;
+      if (closeInYear) pick = closeInYear;
     }
-    return results[0].id;
+    this.cache.posters[pick.id] = pick.poster_path || null; // the search already told us, so no extra lookup later
+    return pick.id;
+  }
+
+  /** The film's poster file name (like "/abc.jpg"), or null if it has none. Remembered for good. */
+  async poster(movieId) {
+    if (!(movieId in this.cache.posters)) {
+      const { poster_path } = await this.get(`/movie/${movieId}`);
+      this.cache.posters[movieId] = poster_path || null;
+    }
+    return this.cache.posters[movieId];
   }
 
   /** TMDB's UK watch-provider entry for a film ({ flatrate, free, ads, rent, buy, link }), cached for a day. */
