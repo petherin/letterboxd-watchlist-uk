@@ -55,19 +55,18 @@ function filmRow(row, service) {
 }
 
 /** A collapsible group of films. `service` is null for films with no service (the "not matched" group). */
-function section(title, rows, service, { open = true, offer = null } = {}) {
+function section(title, rows, service, { open = true } = {}) {
   const box = el("details");
   box.open = open;
   box.append(el("summary", "", title, el("span", "n", String(rows.length))));
   if (service && SERVICE_NOTES[service]) box.append(el("p", "note", SERVICE_NOTES[service]));
-  if (offer) box.append(el("p", "note", `${offer.text} `, ...separatedByDots(offer.links.map((l) => anchor(l.url, l.label)))));
   box.append(el("ul", "", ...rows.map((row) => filmRow(row, service))));
   return box;
 }
 
 /** Replace the contents of `container` with the results: one group per service, then films TMDB couldn't match. */
-export function renderResults(container, rows, offers = {}) {
-  const sections = groupByService(rows).map(({ service, items }) => section(service, items, service, { offer: offers[service] }));
+export function renderResults(container, rows) {
+  const sections = groupByService(rows).map(({ service, items }) => section(service, items, service));
   const notFound = rows.filter((row) => !row.found);
   if (notFound.length > 0) sections.push(section("Not matched on TMDB", notFound, null, { open: false }));
   container.replaceChildren(...sections);
