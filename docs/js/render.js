@@ -50,6 +50,7 @@ function filmRow(row, service) {
   const body = el("div", "body", links ? anchor(links.main, filmLabel(film), "main") : filmLabel(film));
   const facts = filmFacts(row);
   if (facts.length > 0) body.append(el("div", "facts", facts.join(" · ")));
+  if (row.overview) body.append(el("details", "synopsis", el("summary", "", "Synopsis"), el("p", "", row.overview))); // collapsed until tapped
   const item = el("li", "film", thumbnail(row.poster), body);
 
   const others = service ? alsoOn(row, service) : [];

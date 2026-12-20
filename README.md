@@ -10,7 +10,7 @@ A web page that shows which films on your Letterboxd watchlist are included on U
 2. Export your Letterboxd data: **Settings → Data → Export your data** on letterboxd.com. You can use the downloaded `.zip` as it is, or its `watchlist.csv`.
 3. Open the site, paste your TMDB key once, choose the export and tap **Check my watchlist**.
 
-Your export is read in your browser and never uploaded. The TMDB key is saved only in your browser's storage, never in this repo. **Share results** (or **Copy as text**) sends a plain list of the matching films, with no key, file or account details, so it's safe to pass on. Each film shows its TMDB poster as a small thumbnail (a grey box if it has none), its length, director and top-billed stars, and links to its service's search page (UK sites, best effort), TMDB's "Where to watch" page, and its Letterboxd page.
+Your export is read in your browser and never uploaded. The TMDB key is saved only in your browser's storage, never in this repo. **Share results** (or **Copy as text**) sends a plain list of the matching films, with no key, file or account details, so it's safe to pass on. Each film shows its TMDB poster as a small thumbnail (a grey box if it has none), its length, director and top-billed stars, a synopsis you can expand, and links to its service's search page (UK sites, best effort), TMDB's "Where to watch" page, and its Letterboxd page.
 
 ## Hosting your own copy
 

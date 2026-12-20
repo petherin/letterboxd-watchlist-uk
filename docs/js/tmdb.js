@@ -69,11 +69,12 @@ export class TMDB {
   }
 
   /**
-   * { runtime, directors, stars } for a film: minutes (or null), up to 3 directors and the 3 top-billed cast.
+   * { runtime, directors, stars, overview } for a film: minutes (or null), up to 3 directors, the 3 top-billed cast and TMDB's synopsis.
    * One request gets all of it (plus the poster if we don't have one yet). Remembered for good.
    */
   async details(movieId) {
-    if (!(movieId in this.cache.details)) {
+    const known = this.cache.details[movieId];
+    if (!known || !("overview" in known)) { // entries saved before synopses existed are fetched again once
       const data = await this.get(`/movie/${movieId}`, { append_to_response: "credits" });
       const credits = data.credits || {};
       const names = (people) => people.map((p) => p && p.name).filter((n) => typeof n === "string" && n);
@@ -81,6 +82,7 @@ export class TMDB {
         runtime: data.runtime > 0 ? data.runtime : null,
         directors: names((credits.crew || []).filter((c) => c && c.job === "Director")).slice(0, 3),
         stars: names([...(credits.cast || [])].sort((a, b) => (a.order ?? 99) - (b.order ?? 99))).slice(0, 3),
+        overview: typeof data.overview === "string" ? data.overview.trim().slice(0, 600) : "",
       };
       if (!(movieId in this.cache.posters)) this.cache.posters[movieId] = data.poster_path || null;
     }

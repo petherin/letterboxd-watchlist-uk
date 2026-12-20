@@ -15,6 +15,7 @@ function fakeFetch(log = []) {
     if (u.pathname === "/3/movie/1")
       return json({
         runtime: 170,
+        overview: "  A crew of thieves and the detective hunting them.  ",
         credits: {
           cast: [{ name: "Val Kilmer", order: 2 }, { name: "Al Pacino", order: 0 }, { name: "Robert De Niro", order: 1 }, { name: "Jon Voight", order: 3 }],
           crew: [{ name: "Michael Mann", job: "Director" }, { name: "Art Linson", job: "Producer" }],
@@ -38,6 +39,7 @@ test("runtime, director and the top three billed stars come from one request, an
   assert.strictEqual(row.runtime, 170);
   assert.deepStrictEqual(row.directors, ["Michael Mann"]);
   assert.deepStrictEqual(row.stars, ["Al Pacino", "Robert De Niro", "Val Kilmer"]);
+  assert.strictEqual(row.overview, "A crew of thieves and the detective hunting them.");
   assert.strictEqual(log.filter((p) => p.startsWith("/3/movie/1?")).length, 1);
   assert.ok(log.some((p) => p.includes("append_to_response=credits")));
   const calls = log.length;
@@ -54,4 +56,15 @@ test("filmFacts and the shared text include what is known and skip what isn't", 
   assert.deepStrictEqual(filmFacts(row), ["2h 50m", "Directed by Michael Mann", "Starring Al Pacino, Robert De Niro"]);
   assert.deepStrictEqual(filmFacts({ runtime: null, directors: [], stars: [] }), []);
   assert.ok(formatResultsText([row], 1).includes("- Heat (1995) · 2h 50m · Directed by Michael Mann · Starring Al Pacino, Robert De Niro"));
+});
+
+test("film details saved before synopses existed are fetched again once", async () => {
+  const log = [];
+  const cache = { ids: { "Heat|1995": 1 }, providers: {}, posters: { 1: "/heat.jpg" }, details: { 1: { runtime: 170, directors: [], stars: [] } } };
+  const client = new TMDB("abc", { fetchImpl: fakeFetch(log), cache });
+  const [row] = await checkFilms([{ title: "Heat", year: 1995 }], client, SERVICES);
+  assert.strictEqual(row.overview, "A crew of thieves and the detective hunting them.");
+  const calls = log.length;
+  await checkFilms([{ title: "Heat", year: 1995 }], client, SERVICES);
+  assert.strictEqual(log.length, calls);
 });
