@@ -13,7 +13,7 @@ test("index.html keeps a strict Content-Security-Policy and has no inline script
   assert.match(csp, /default-src 'none'/);
   assert.match(csp, /script-src 'self'(;|$)/);
   assert.match(csp, /img-src https:\/\/image\.tmdb\.org;/);
-  assert.match(csp, /connect-src https:\/\/api\.themoviedb\.org(;|$)/);
+  assert.match(csp, /connect-src 'self' https:\/\/api\.themoviedb\.org(;|$)/);
   assert.ok(!/unsafe-eval/.test(csp) && !/script-src[^;]*unsafe-inline/.test(csp));
   assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), "an inline <script> would be blocked by the CSP");
   assert.ok(!/\son[a-z]+\s*=/i.test(html), "an inline event handler would be blocked by the CSP");

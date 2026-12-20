@@ -28,17 +28,19 @@ async function mapWithLimit(items, limit, fn, onEachDone) {
  * include it (possibly none), `details` says which TMDB provider/bucket matched, `link` is TMDB's page and
  * `poster` is its poster file name (only looked up for films that are on one of our services).
  */
-async function checkFilm(film, client, services) {
+async function checkFilm(film, client, services, playable) {
   const movieId = await client.findMovieId(film.title, film.year);
   if (movieId == null) return { film, found: false, services: [], details: [], link: null, poster: null };
   const entry = await client.regionProviders(movieId);
-  const details = matchDetails(entry, services);
+  // `playable` can veto a service for a film that TMDB lists but the service itself can't play.
+  const details = matchDetails(entry, services).filter((d) => !playable[d.service] || playable[d.service](film));
   const poster = details.length > 0 ? await client.poster(movieId) : null;
   return { film, found: true, services: details.map((d) => d.service), details, link: safeTmdbLink(entry.link), poster };
 }
 
-export async function checkFilms(films, client, services, onProgress, concurrency = DEFAULT_CONCURRENCY) {
-  const rows = await mapWithLimit(films, concurrency, (film) => checkFilm(film, client, services), onProgress);
+/** `playable` is optional: { "Channel 4": (film) => boolean } drops a service from films it returns false for. */
+export async function checkFilms(films, client, services, onProgress, concurrency = DEFAULT_CONCURRENCY, playable = {}) {
+  const rows = await mapWithLimit(films, concurrency, (film) => checkFilm(film, client, services, playable), onProgress);
   client.save();
   return rows;
 }

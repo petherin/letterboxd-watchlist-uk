@@ -1,0 +1,49 @@
+name: Update Channel 4 list
+
+# Channel 4's own list of films it can play right now (TMDB only says a film is listed, which isn't the same).
+# Runs every day by itself; "Run workflow" on the Actions tab runs it on demand.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit docs/data/channel4.json
+  actions: write    # start the deploy afterwards (a push made with the built-in token doesn't trigger it)
+
+concurrency:
+  group: channel4
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install a browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Read Channel 4's film list
+        run: node scripts/update-channel4.mjs
+
+      - name: Commit and deploy if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- docs/data/channel4.json && [ -z "$(git ls-files --others --exclude-standard docs/data)" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/channel4.json
+          git commit -m "Update Channel 4 film list"
+          git push
+          gh workflow run pages.yml --ref main

@@ -4,6 +4,7 @@ import { SERVICES } from "./services.js?v=__BUILD__";
 import { readWatchlistFile } from "./watchlist.js?v=__BUILD__";
 import { TMDB } from "./tmdb.js?v=__BUILD__";
 import { checkFilms } from "./check.js?v=__BUILD__";
+import { loadChannel4List, channel4Matcher } from "./channel4.js?v=__BUILD__";
 import { availableRows, duplicateRows, formatResultsText } from "./results.js?v=__BUILD__";
 import { renderResults } from "./render.js?v=__BUILD__";
 import * as storage from "./storage.js?v=__BUILD__";
@@ -52,11 +53,11 @@ function showError(message) {
   els.summary.textContent = "";
 }
 
-function showResults(rows, total) {
+function showResults(rows, total, note = "") {
   renderResults(els.results, rows);
   const duplicates = duplicateRows(rows).length;
   const dupNote = duplicates > 0 ? ` ${duplicates} ${duplicates === 1 ? "is" : "are"} on more than one service, so appear${duplicates === 1 ? "s" : ""} in several lists (marked "Duplicate").` : "";
-  els.summary.textContent = `${availableRows(rows).length} of ${total} films are included on your services.${dupNote}`;
+  els.summary.textContent = `${availableRows(rows).length} of ${total} films are included on your services.${dupNote}${note}`;
   shareText = formatResultsText(rows, total);
   els.share.hidden = !navigator.share;
   els.actions.hidden = false;
@@ -96,11 +97,15 @@ async function runCheck() {
 
     els.bar.max = films.length;
     els.bar.value = 0;
+    // Channel 4's own list of what it can play, so films it merely lists don't show up. Without it, trust TMDB.
+    const channel4 = await loadChannel4List();
+    const playable = channel4 ? { "Channel 4": channel4Matcher(channel4) } : {};
+    const note = channel4 ? "" : " Couldn't load Channel 4's list of playable films, so some Channel 4 films may not be playable.";
     const rows = await checkFilms(films, createClient(token), SERVICES, (done, total) => {
       els.bar.value = done;
       els.summary.textContent = `Checking ${done} / ${total}…`;
-    });
-    showResults(rows, films.length);
+    }, undefined, playable);
+    showResults(rows, films.length, note);
   } catch (error) {
     showError(error.message || String(error));
   } finally {

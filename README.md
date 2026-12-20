@@ -16,13 +16,17 @@ Your export is read in your browser and never uploaded. The TMDB key is saved on
 
 The repo must be public for free GitHub Pages. In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. The workflow in `.github/workflows/pages.yml` then tests and deploys `docs/` on every push to `main`, and stamps the version at the bottom of the page, for example `v0.3.0+a1b2c3d`.
 
+## Channel 4 playable list
+
+TMDB only says a film is *listed* on Channel 4, and some listed films have no episode to watch. So `.github/workflows/channel4.yml` runs every day (and on demand from the **Actions** tab, via **Run workflow**), reads Channel 4's own film page with a headless browser (`scripts/update-channel4.mjs`) and commits the result to `docs/data/channel4.json`. The page then keeps Channel 4 only for films on that list. If the list can't be loaded, the page says so and falls back to TMDB. The script refuses to publish a list that looks incomplete. In **Settings → Actions → General**, workflow permissions must allow the workflow to push (the workflow asks for `contents: write` and `actions: write`).
+
 ## Versioning
 
 The version follows [semver](https://semver.org) and lives in the `VERSION` file. Bump the patch number for fixes, minor for new features and major for breaking changes. The `+a1b2c3d` part is the commit id (semver build metadata), added automatically so every deploy is distinguishable.
 
 ## Security
 
-The page sets a Content-Security-Policy: scripts only from this site, and network requests only to `api.themoviedb.org`. Film titles are inserted as text, never as HTML. Your key and film list stay in your browser's storage. Browser storage is shared by every Pages site under the same `<username>.github.io` address, so don't host untrusted pages there. A test (`tests/web/site.test.js`) fails if an inline script is added, because the policy would block it.
+The page sets a Content-Security-Policy: scripts only from this site, and network requests only to this site (for the Channel 4 list) and `api.themoviedb.org`. Film titles are inserted as text, never as HTML. Your key and film list stay in your browser's storage. Browser storage is shared by every Pages site under the same `<username>.github.io` address, so don't host untrusted pages there. A test (`tests/web/site.test.js`) fails if an inline script is added, because the policy would block it.
 
 ## Notes
 
