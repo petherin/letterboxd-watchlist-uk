@@ -8,6 +8,25 @@ export const sortKey = (title) => title.replace(/^the\s+(?=\S)/i, "");
 const byTitle = (a, b) =>
   sortKey(a.film.title).localeCompare(sortKey(b.film.title)) || a.film.title.localeCompare(b.film.title);
 
+/** 118 -> "1h 58m", 120 -> "2h", 45 -> "45m", unknown -> "". */
+export function formatRuntime(minutes) {
+  if (!(minutes > 0)) return "";
+  const h = Math.floor(minutes / 60);
+  const m = Math.round(minutes % 60);
+  return h === 0 ? `${m}m` : m === 0 ? `${h}h` : `${h}h ${m}m`;
+}
+
+/** What we know about a film besides its title, as short phrases: ["1h 58m", "Directed by X", "Starring A, B, C"]. */
+export function filmFacts(row) {
+  const directors = row.directors || [];
+  const stars = row.stars || [];
+  return [
+    formatRuntime(row.runtime),
+    directors.length > 0 ? `Directed by ${directors.join(", ")}` : "",
+    stars.length > 0 ? `Starring ${stars.join(", ")}` : "",
+  ].filter(Boolean);
+}
+
 /** Rows that at least one of our services includes. */
 export const availableRows = (rows) => rows.filter((r) => r.services.length > 0);
 
@@ -38,7 +57,8 @@ export function formatResultsText(rows, total) {
       const { film } = row;
       const others = alsoOn(row, service);
       const duplicate = others.length > 0 ? ` [also on ${others.join(", ")}]` : "";
-      lines.push(`- ${film.year ? `${film.title} (${film.year})` : film.title}${duplicate}`);
+      const facts = filmFacts(row).map((fact) => ` · ${fact}`).join("");
+      lines.push(`- ${film.year ? `${film.title} (${film.year})` : film.title}${facts}${duplicate}`);
     }
   }
   const duplicates = duplicateRows(rows).length;

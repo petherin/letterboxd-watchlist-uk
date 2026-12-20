@@ -1,6 +1,6 @@
 // Drawing the results. Film titles and links are only ever inserted as text or as vetted https links, never as HTML.
 
-import { groupByService, alsoOn } from "./results.js?v=__BUILD__";
+import { groupByService, alsoOn, filmFacts } from "./results.js?v=__BUILD__";
 import { serviceLinks, posterUrl } from "./links.js?v=__BUILD__";
 import { SERVICE_NOTES } from "./services.js?v=__BUILD__";
 
@@ -48,6 +48,8 @@ function filmRow(row, service) {
   const { film, link, details } = row;
   const links = service ? serviceLinks(service, film.title) : null;
   const body = el("div", "body", links ? anchor(links.main, filmLabel(film), "main") : filmLabel(film));
+  const facts = filmFacts(row);
+  if (facts.length > 0) body.append(el("div", "facts", facts.join(" · ")));
   const item = el("li", "film", thumbnail(row.poster), body);
 
   const others = service ? alsoOn(row, service) : [];

@@ -28,12 +28,12 @@ test("posterUrl only builds an address from a plain poster file name", () => {
     assert.strictEqual(posterUrl(bad), null, String(bad));
 });
 
-test("the poster comes from the search, with no extra lookup, and is cached", async () => {
+test("the poster comes from the search and is cached", async () => {
   const log = [];
   const client = new TMDB("abc", { fetchImpl: fakeFetch(log) });
   const [row] = await checkFilms([{ title: "Heat", year: 1995 }], client, SERVICES);
   assert.strictEqual(row.poster, "/heat.jpg");
-  assert.ok(!log.includes("/3/movie/1"), "no separate poster request");
+  assert.strictEqual(log.filter((p) => p === "/3/movie/1").length, 1, "one details request, shared by poster and film facts");
 });
 
 test("a film remembered from before posters existed is looked up once, and only if it is on a service", async () => {
@@ -50,7 +50,6 @@ test("a search that says a film has no poster is believed", async () => {
   const log = [];
   const client = new TMDB("abc", { fetchImpl: fakeFetch(log) });
   assert.strictEqual((await checkFilms([{ title: "Nopic", year: 1995 }], client, SERVICES))[0].poster, null);
-  assert.ok(!log.includes("/3/movie/3"));
 });
 
 test("films on no service, or not found, get no poster lookup", async () => {

@@ -13,13 +13,13 @@ export class TMDBError extends Error {}
 export class TMDB {
   /**
    * @param token  v4 read access token (starts "eyJ") or v3 API key
-   * @param cache  { ids, providers, posters } from an earlier run (same shape as `client.cache`)
+   * @param cache  { ids, providers, posters, details } from an earlier run (same shape as `client.cache`)
    * @param onSave called by save(), so the caller can persist `client.cache`
    */
   constructor(token, { fetchImpl, cache, onSave } = {}) {
     this.token = token.trim();
     this.fetch = fetchImpl || ((...args) => globalThis.fetch(...args));
-    this.cache = { ids: {}, providers: {}, posters: {}, ...cache };
+    this.cache = { ids: {}, providers: {}, posters: {}, details: {}, ...cache };
     this.onSave = onSave || (() => {});
   }
 
@@ -68,13 +68,29 @@ export class TMDB {
     return pick.id;
   }
 
+  /**
+   * { runtime, directors, stars } for a film: minutes (or null), up to 3 directors and the 3 top-billed cast.
+   * One request gets all of it (plus the poster if we don't have one yet). Remembered for good.
+   */
+  async details(movieId) {
+    if (!(movieId in this.cache.details)) {
+      const data = await this.get(`/movie/${movieId}`, { append_to_response: "credits" });
+      const credits = data.credits || {};
+      const names = (people) => people.map((p) => p && p.name).filter((n) => typeof n === "string" && n);
+      this.cache.details[movieId] = {
+        runtime: data.runtime > 0 ? data.runtime : null,
+        directors: names((credits.crew || []).filter((c) => c && c.job === "Director")).slice(0, 3),
+        stars: names([...(credits.cast || [])].sort((a, b) => (a.order ?? 99) - (b.order ?? 99))).slice(0, 3),
+      };
+      if (!(movieId in this.cache.posters)) this.cache.posters[movieId] = data.poster_path || null;
+    }
+    return this.cache.details[movieId];
+  }
+
   /** The film's poster file name (like "/abc.jpg"), or null if it has none. Remembered for good. */
   async poster(movieId) {
-    if (!(movieId in this.cache.posters)) {
-      const { poster_path } = await this.get(`/movie/${movieId}`);
-      this.cache.posters[movieId] = poster_path || null;
-    }
-    return this.cache.posters[movieId];
+    if (!(movieId in this.cache.posters)) await this.details(movieId);
+    return this.cache.posters[movieId] ?? null;
   }
 
   /** TMDB's UK watch-provider entry for a film ({ flatrate, free, ads, rent, buy, link }), cached for a day. */
