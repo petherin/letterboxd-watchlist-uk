@@ -103,3 +103,9 @@ test("alsoOn and duplicateRows spot films on more than one service", () => {
   assert.deepStrictEqual(alsoOn(rows[1], "Netflix"), []);
   assert.deepStrictEqual(duplicateRows(rows).map((r) => r.film.title), ["Heat"]);
 });
+
+test("groupByService ignores a leading The when sorting titles", () => {
+  const film = (title) => ({ film: { title, year: null, uri: "" }, found: true, services: ["Netflix"], details: [], link: null });
+  const groups = groupByService([film("The Thing"), film("Alien"), film("The Abyss"), film("Heat"), film("Theory of Everything")]);
+  assert.deepStrictEqual(groups[0].items.map((r) => r.film.title), ["The Abyss", "Alien", "Heat", "Theory of Everything", "The Thing"]);
+});

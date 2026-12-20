@@ -2,7 +2,11 @@
 
 import { SERVICES, SERVICE_NOTES } from "./services.js?v=__BUILD__";
 
-const byTitle = (a, b) => a.film.title.localeCompare(b.film.title);
+/** Title as used for ordering: a leading "The" is ignored, so "The Thing" sorts as "Thing". */
+export const sortKey = (title) => title.replace(/^the\s+(?=\S)/i, "");
+
+const byTitle = (a, b) =>
+  sortKey(a.film.title).localeCompare(sortKey(b.film.title)) || a.film.title.localeCompare(b.film.title);
 
 /** Rows that at least one of our services includes. */
 export const availableRows = (rows) => rows.filter((r) => r.services.length > 0);
