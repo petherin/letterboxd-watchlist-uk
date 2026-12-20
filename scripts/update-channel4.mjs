@@ -25,8 +25,12 @@ async function scrape() {
   try {
     const page = await browser.newPage({ locale: "en-GB" });
     await page.goto(URL, { waitUntil: "domcontentloaded", timeout: 60000 });
-    const reject = page.getByRole("button", { name: /reject/i }).first();
-    if (await reject.isVisible({ timeout: 10000 }).catch(() => false)) await reject.click();
+    // The cookie banner can appear a few seconds late and then blocks clicks, so wait for it, reject, and clear it.
+    const banner = page.locator("#cookie-consent-banner");
+    await banner.waitFor({ state: "attached", timeout: 15000 }).catch(() => {});
+    const reject = banner.getByRole("button", { name: /reject/i }).first();
+    if (await reject.isVisible().catch(() => false)) await reject.evaluate((el) => el.click()).catch(() => {});
+    await page.evaluate(() => document.getElementById("cookie-consent-banner")?.remove());
 
     const expected = Number(((await page.locator("body").innerText()).match(/\((\d+)\s+shows?\)/) || [])[1]) || null;
     const count = () => page.locator('a[href*="/programmes/"]').count();
@@ -35,7 +39,7 @@ async function scrape() {
       const more = page.getByRole("button", { name: /show more/i });
       if (!(await more.isVisible().catch(() => false))) break;
       const before = await count();
-      await more.click();
+      await more.evaluate((el) => el.click()); // a plain click can be blocked by an overlay; this can't
       await page.waitForFunction(
         ([sel, n]) => document.querySelectorAll(sel).length > n,
         ['a[href*="/programmes/"]', before],
