@@ -1,0 +1,741 @@
+{
+ "updated": "2026-12-20T21:28:18.556Z",
+ "source": "https://www.channel4.com/categories/film",
+ "films": [
+  {
+   "title": "127 Hours",
+   "year": 2010,
+   "slug": "127-hours"
+  },
+  {
+   "title": "50 First Dates",
+   "year": 2004,
+   "slug": "50-first-dates"
+  },
+  {
+   "title": "A Christmas Carol",
+   "year": 1984,
+   "slug": "a-christmas-carol"
+  },
+  {
+   "title": "A Response to Your Message",
+   "year": null,
+   "slug": "a-response-to-your-message"
+  },
+  {
+   "title": "A Room with a View",
+   "year": 1985,
+   "slug": "a-room-with-a-view"
+  },
+  {
+   "title": "American Gangster",
+   "year": 2007,
+   "slug": "american-gangster"
+  },
+  {
+   "title": "Arthur Christmas",
+   "year": 2011,
+   "slug": "arthur-christmas"
+  },
+  {
+   "title": "Battleship",
+   "year": 2012,
+   "slug": "battleship"
+  },
+  {
+   "title": "Beau Is Afraid",
+   "year": 2023,
+   "slug": "beau-is-afraid"
+  },
+  {
+   "title": "Bend of the River",
+   "year": 1952,
+   "slug": "bend-of-the-river"
+  },
+  {
+   "title": "Best of Iris: Cardiff Charm",
+   "year": null,
+   "slug": "best-of-iris-cardiff-charm"
+  },
+  {
+   "title": "Between Breath & Silence",
+   "year": 2026,
+   "slug": "between-breath-silence"
+  },
+  {
+   "title": "BFI and Film4 Present: MAGID / ZAFAR",
+   "year": null,
+   "slug": "bfi-and-film4-present-magid-zafar"
+  },
+  {
+   "title": "Bluebird",
+   "year": 2026,
+   "slug": "bluebird"
+  },
+  {
+   "title": "Boiling Point",
+   "year": 2021,
+   "slug": "boiling-point"
+  },
+  {
+   "title": "Boxing Day",
+   "year": 2021,
+   "slug": "boxing-day"
+  },
+  {
+   "title": "Broker",
+   "year": 2022,
+   "slug": "broker"
+  },
+  {
+   "title": "Burger",
+   "year": 2013,
+   "slug": "burger"
+  },
+  {
+   "title": "Butcher's Crossing",
+   "year": 2022,
+   "slug": "butchers-crossing"
+  },
+  {
+   "title": "Cardiff",
+   "year": 2022,
+   "slug": "cardiff"
+  },
+  {
+   "title": "Charlotte Gray",
+   "year": 2001,
+   "slug": "charlotte-gray"
+  },
+  {
+   "title": "Chopper",
+   "year": 2000,
+   "slug": "chopper"
+  },
+  {
+   "title": "Christmas with the Kranks",
+   "year": 2004,
+   "slug": "christmas-with-the-kranks"
+  },
+  {
+   "title": "Corsage",
+   "year": 2022,
+   "slug": "corsage"
+  },
+  {
+   "title": "Criss Cross",
+   "year": 1949,
+   "slug": "criss-cross-1949"
+  },
+  {
+   "title": "Daredevil",
+   "year": 2003,
+   "slug": "daredevil"
+  },
+  {
+   "title": "Deck the Halls",
+   "year": 2006,
+   "slug": "deck-the-halls"
+  },
+  {
+   "title": "Die Hard",
+   "year": 1988,
+   "slug": "die-hard"
+  },
+  {
+   "title": "Drive-Away Dolls",
+   "year": 2024,
+   "slug": "drive-away-dolls"
+  },
+  {
+   "title": "Eric, Ernie and Me",
+   "year": null,
+   "slug": "eric-ernie-and-me"
+  },
+  {
+   "title": "Every Time I See a Cock I Go Funny",
+   "year": 2026,
+   "slug": "every-time-i-see-a-cock-i-go-funny"
+  },
+  {
+   "title": "Everything Everywhere All at Once",
+   "year": 2022,
+   "slug": "everything-everywhere-all-at-once"
+  },
+  {
+   "title": "Father Christmas",
+   "year": null,
+   "slug": "father-christmas"
+  },
+  {
+   "title": "Film4 Interview Specials",
+   "year": null,
+   "slug": "film4-interview-specials"
+  },
+  {
+   "title": "Film4 Productions Presents: Nostalgie",
+   "year": null,
+   "slug": "film4-productions-presents-nostalgie"
+  },
+  {
+   "title": "Fires of the Moon",
+   "year": null,
+   "slug": "fires-of-the-moon"
+  },
+  {
+   "title": "For Sama",
+   "year": null,
+   "slug": "for-sama"
+  },
+  {
+   "title": "Good Luck to You, Leo Grande",
+   "year": 2022,
+   "slug": "good-luck-to-you-leo-grande"
+  },
+  {
+   "title": "Happiest Season",
+   "year": 2020,
+   "slug": "happiest-season"
+  },
+  {
+   "title": "Heat",
+   "year": 1995,
+   "slug": "heat-1995"
+  },
+  {
+   "title": "Holy Cow",
+   "year": 2024,
+   "slug": "holy-cow"
+  },
+  {
+   "title": "Home",
+   "year": 2015,
+   "slug": "home-2015"
+  },
+  {
+   "title": "Home Alone",
+   "year": 1990,
+   "slug": "home-alone"
+  },
+  {
+   "title": "Home Alone 2: Lost in New York",
+   "year": 1992,
+   "slug": "home-alone-2-lost-in-new-york"
+  },
+  {
+   "title": "Home Alone 3",
+   "year": 1997,
+   "slug": "home-alone-3"
+  },
+  {
+   "title": "Honest Thief",
+   "year": 2020,
+   "slug": "honest-thief"
+  },
+  {
+   "title": "How I Live Now",
+   "year": 2013,
+   "slug": "how-i-live-now"
+  },
+  {
+   "title": "How the Grinch Stole Christmas",
+   "year": 2000,
+   "slug": "how-the-grinch-stole-christmas"
+  },
+  {
+   "title": "How to Have Sex",
+   "year": 2023,
+   "slug": "how-to-have-sex"
+  },
+  {
+   "title": "Howards End",
+   "year": 1992,
+   "slug": "howards-end"
+  },
+  {
+   "title": "Hugged People, Hug People",
+   "year": 2026,
+   "slug": "hugged-people-hug-people"
+  },
+  {
+   "title": "Hush",
+   "year": 2008,
+   "slug": "hush"
+  },
+  {
+   "title": "I Saw the TV Glow",
+   "year": 2024,
+   "slug": "i-saw-the-tv-glow"
+  },
+  {
+   "title": "I'm Your Man",
+   "year": 2021,
+   "slug": "im-your-man"
+  },
+  {
+   "title": "Iris Prize 2026: Coming into Focus",
+   "year": null,
+   "slug": "iris-prize-2026-coming-into-focus"
+  },
+  {
+   "title": "Iris Prize 2026: Echoes of Self",
+   "year": null,
+   "slug": "iris-prize-2026-echoes-of-self"
+  },
+  {
+   "title": "Iris Prize 2026: What Remains Unsaid",
+   "year": null,
+   "slug": "iris-prize-2026-what-remains-unsaid"
+  },
+  {
+   "title": "Jack Irish: Bad Debts",
+   "year": 2012,
+   "slug": "jack-irish-bad-debts"
+  },
+  {
+   "title": "Jack Irish: Black Tide",
+   "year": 2012,
+   "slug": "jack-irish-black-tide"
+  },
+  {
+   "title": "Jack Irish: Dead Point",
+   "year": 2014,
+   "slug": "jack-irish-dead-point"
+  },
+  {
+   "title": "Jason Bourne",
+   "year": 2016,
+   "slug": "jason-bourne"
+  },
+  {
+   "title": "Jingle All the Way",
+   "year": 1996,
+   "slug": "jingle-all-the-way"
+  },
+  {
+   "title": "Joyland",
+   "year": 2022,
+   "slug": "joyland"
+  },
+  {
+   "title": "Keith",
+   "year": 2026,
+   "slug": "keith"
+  },
+  {
+   "title": "Killing Anna",
+   "year": null,
+   "slug": "killing-anna"
+  },
+  {
+   "title": "Kingsman: The Secret Service",
+   "year": 2014,
+   "slug": "kingsman-the-secret-service"
+  },
+  {
+   "title": "Klokkenluider",
+   "year": 2022,
+   "slug": "klokkenluider"
+  },
+  {
+   "title": "Knight and Day",
+   "year": 2010,
+   "slug": "knight-and-day"
+  },
+  {
+   "title": "Lady Chatterley's Lover",
+   "year": null,
+   "slug": "lady-chatterleys-lover"
+  },
+  {
+   "title": "Lean on Pete",
+   "year": 2017,
+   "slug": "lean-on-pete"
+  },
+  {
+   "title": "Lesbian Space Princess",
+   "year": 2025,
+   "slug": "lesbian-space-princess"
+  },
+  {
+   "title": "Life of Kai",
+   "year": 2026,
+   "slug": "life-of-kai"
+  },
+  {
+   "title": "MAGID/ZAFAR",
+   "year": 2025,
+   "slug": "magidzafar"
+  },
+  {
+   "title": "Making It Fit",
+   "year": 2026,
+   "slug": "making-it-fit"
+  },
+  {
+   "title": "MaXXXine",
+   "year": 2024,
+   "slug": "maxxxine"
+  },
+  {
+   "title": "Meet Frankie",
+   "year": 2026,
+   "slug": "meet-frankie"
+  },
+  {
+   "title": "Men in Black",
+   "year": 1997,
+   "slug": "men-in-black"
+  },
+  {
+   "title": "Men in Black 3",
+   "year": 2012,
+   "slug": "men-in-black-3"
+  },
+  {
+   "title": "Men in Black II",
+   "year": 2002,
+   "slug": "men-in-black-ii"
+  },
+  {
+   "title": "MESH",
+   "year": null,
+   "slug": "mesh"
+  },
+  {
+   "title": "Miracle on 34th Street",
+   "year": 1994,
+   "slug": "miracle-on-34th-street-1994"
+  },
+  {
+   "title": "Misericordia",
+   "year": 2024,
+   "slug": "misericordia"
+  },
+  {
+   "title": "Missing",
+   "year": 2023,
+   "slug": "missing"
+  },
+  {
+   "title": "Moffie",
+   "year": 2019,
+   "slug": "moffie"
+  },
+  {
+   "title": "Mog's Christmas",
+   "year": null,
+   "slug": "mogs-christmas"
+  },
+  {
+   "title": "Molly",
+   "year": 2026,
+   "slug": "molly"
+  },
+  {
+   "title": "Morning Song",
+   "year": null,
+   "slug": "morning-song"
+  },
+  {
+   "title": "Mrs Doubtfire",
+   "year": 1993,
+   "slug": "mrs-doubtfire"
+  },
+  {
+   "title": "Multiplicity",
+   "year": 1996,
+   "slug": "multiplicity"
+  },
+  {
+   "title": "None of Us?",
+   "year": 2026,
+   "slug": "none-of-us"
+  },
+  {
+   "title": "Northern Comfort",
+   "year": 2023,
+   "slug": "northern-comfort"
+  },
+  {
+   "title": "Notice Me",
+   "year": 2026,
+   "slug": "notice-me"
+  },
+  {
+   "title": "Nutcrackers",
+   "year": 2024,
+   "slug": "nutcrackers"
+  },
+  {
+   "title": "Omen",
+   "year": 2023,
+   "slug": "omen-2023"
+  },
+  {
+   "title": "Paw Patrol: The Movie",
+   "year": 2021,
+   "slug": "paw-patrol-the-movie"
+  },
+  {
+   "title": "Pearl",
+   "year": 2022,
+   "slug": "pearl"
+  },
+  {
+   "title": "Piggy",
+   "year": 2022,
+   "slug": "piggy"
+  },
+  {
+   "title": "Playground",
+   "year": 2021,
+   "slug": "playground"
+  },
+  {
+   "title": "Please Mistress",
+   "year": 2026,
+   "slug": "please-mistress"
+  },
+  {
+   "title": "Premium Rush",
+   "year": 2012,
+   "slug": "premium-rush"
+  },
+  {
+   "title": "Rat Race",
+   "year": 2001,
+   "slug": "rat-race"
+  },
+  {
+   "title": "Requirements",
+   "year": 2026,
+   "slug": "requirements"
+  },
+  {
+   "title": "Sexy Beast",
+   "year": 2000,
+   "slug": "sexy-beast"
+  },
+  {
+   "title": "Shagbands",
+   "year": 2020,
+   "slug": "shagbands"
+  },
+  {
+   "title": "Sleep",
+   "year": 2023,
+   "slug": "sleep"
+  },
+  {
+   "title": "Small, Slow But Steady",
+   "year": 2022,
+   "slug": "small-slow-but-steady"
+  },
+  {
+   "title": "Snake Eyes",
+   "year": 2021,
+   "slug": "snake-eyes-2021"
+  },
+  {
+   "title": "Spencer",
+   "year": 2021,
+   "slug": "spencer"
+  },
+  {
+   "title": "Spoilers",
+   "year": 2016,
+   "slug": "spoilers"
+  },
+  {
+   "title": "Stage Mother",
+   "year": 2020,
+   "slug": "stage-mother"
+  },
+  {
+   "title": "The Actors",
+   "year": 2003,
+   "slug": "the-actors"
+  },
+  {
+   "title": "The Blue Caftan",
+   "year": 2022,
+   "slug": "the-blue-caftan"
+  },
+  {
+   "title": "The Bourne Identity",
+   "year": 2002,
+   "slug": "the-bourne-identity"
+  },
+  {
+   "title": "The Bourne Legacy",
+   "year": 2012,
+   "slug": "the-bourne-legacy"
+  },
+  {
+   "title": "The Bourne Supremacy",
+   "year": 2004,
+   "slug": "the-bourne-supremacy"
+  },
+  {
+   "title": "The Bourne Ultimatum",
+   "year": 2007,
+   "slug": "the-bourne-ultimatum"
+  },
+  {
+   "title": "The Child in Time",
+   "year": 2017,
+   "slug": "the-child-in-time"
+  },
+  {
+   "title": "The Equalizer 3",
+   "year": 2023,
+   "slug": "the-equalizer-3"
+  },
+  {
+   "title": "The Florida Project",
+   "year": 2017,
+   "slug": "the-florida-project"
+  },
+  {
+   "title": "The G",
+   "year": 2023,
+   "slug": "the-g-2023"
+  },
+  {
+   "title": "The Holdovers",
+   "year": 2023,
+   "slug": "the-holdovers"
+  },
+  {
+   "title": "The Inbetweeners 2",
+   "year": 2014,
+   "slug": "the-inbetweeners-2"
+  },
+  {
+   "title": "The Inbetweeners Movie",
+   "year": 2011,
+   "slug": "the-inbetweeners-movie"
+  },
+  {
+   "title": "The Invitation",
+   "year": 2022,
+   "slug": "the-invitation-2022"
+  },
+  {
+   "title": "The Killing Fields",
+   "year": 1984,
+   "slug": "the-killing-fields"
+  },
+  {
+   "title": "The Kitchen",
+   "year": 2023,
+   "slug": "the-kitchen"
+  },
+  {
+   "title": "The Night of the 12th",
+   "year": 2022,
+   "slug": "the-night-of-the-12th"
+  },
+  {
+   "title": "The Poseidon Adventure",
+   "year": 1972,
+   "slug": "the-poseidon-adventure"
+  },
+  {
+   "title": "The Quiet Girl",
+   "year": 2022,
+   "slug": "the-quiet-girl"
+  },
+  {
+   "title": "The Snowman",
+   "year": null,
+   "slug": "the-snowman"
+  },
+  {
+   "title": "The Snowman and the Snowdog",
+   "year": null,
+   "slug": "the-snowman-and-the-snowdog"
+  },
+  {
+   "title": "The Tom Cruise Interviews",
+   "year": null,
+   "slug": "the-tom-cruise-interviews"
+  },
+  {
+   "title": "The Virginian",
+   "year": 1946,
+   "slug": "the-virginian"
+  },
+  {
+   "title": "The Vourdalak",
+   "year": 2023,
+   "slug": "the-vourdalak"
+  },
+  {
+   "title": "The Yellow Mountain",
+   "year": 1954,
+   "slug": "the-yellow-mountain"
+  },
+  {
+   "title": "Titanic",
+   "year": 1997,
+   "slug": "titanic"
+  },
+  {
+   "title": "Trainspotting",
+   "year": 1996,
+   "slug": "trainspotting"
+  },
+  {
+   "title": "Trance",
+   "year": 2013,
+   "slug": "trance"
+  },
+  {
+   "title": "Transporter 3",
+   "year": 2008,
+   "slug": "transporter-3"
+  },
+  {
+   "title": "Two Single Beds",
+   "year": null,
+   "slug": "two-single-beds"
+  },
+  {
+   "title": "Vesper",
+   "year": 2022,
+   "slug": "vesper"
+  },
+  {
+   "title": "Walking and Talking",
+   "year": 1996,
+   "slug": "walking-and-talking"
+  },
+  {
+   "title": "We're All Going to the World's Fair",
+   "year": 2021,
+   "slug": "were-all-going-to-the-worlds-fair"
+  },
+  {
+   "title": "White Ant",
+   "year": 2023,
+   "slug": "white-ant"
+  },
+  {
+   "title": "White House Down",
+   "year": 2013,
+   "slug": "white-house-down"
+  },
+  {
+   "title": "Yellow Bucket",
+   "year": 2026,
+   "slug": "yellow-bucket"
+  },
+  {
+   "title": "Youth",
+   "year": 2015,
+   "slug": "youth"
+  }
+ ]
+}
