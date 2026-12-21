@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:28:18.556Z",
+ "updated": "2026-12-21T05:21:42.709Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
@@ -73,11 +73,6 @@
    "slug": "bluebird"
   },
   {
-   "title": "Boiling Point",
-   "year": 2021,
-   "slug": "boiling-point"
-  },
-  {
    "title": "Boxing Day",
    "year": 2021,
    "slug": "boxing-day"
@@ -143,6 +138,11 @@
    "slug": "die-hard"
   },
   {
+   "title": "Die Hard 2",
+   "year": 1990,
+   "slug": "die-hard-2"
+  },
+  {
    "title": "Drive-Away Dolls",
    "year": 2024,
    "slug": "drive-away-dolls"
@@ -196,6 +196,11 @@
    "title": "Happiest Season",
    "year": 2020,
    "slug": "happiest-season"
+  },
+  {
+   "title": "Hear My Song",
+   "year": 1991,
+   "slug": "hear-my-song"
   },
   {
    "title": "Heat",
@@ -476,16 +481,6 @@
    "title": "Paw Patrol: The Movie",
    "year": 2021,
    "slug": "paw-patrol-the-movie"
-  },
-  {
-   "title": "Pearl",
-   "year": 2022,
-   "slug": "pearl"
-  },
-  {
-   "title": "Piggy",
-   "year": 2022,
-   "slug": "piggy"
   },
   {
    "title": "Playground",
