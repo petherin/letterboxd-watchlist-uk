@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:21:42.709Z",
+ "updated": "2026-12-22T05:20:16.783Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
@@ -36,6 +36,11 @@
    "title": "Arthur Christmas",
    "year": 2011,
    "slug": "arthur-christmas"
+  },
+  {
+   "title": "Babes",
+   "year": 2024,
+   "slug": "babes"
   },
   {
    "title": "Battleship",
@@ -96,6 +101,11 @@
    "title": "Cardiff",
    "year": 2022,
    "slug": "cardiff"
+  },
+  {
+   "title": "Carol",
+   "year": 2015,
+   "slug": "carol"
   },
   {
    "title": "Charlotte Gray",
@@ -191,6 +201,11 @@
    "title": "Good Luck to You, Leo Grande",
    "year": 2022,
    "slug": "good-luck-to-you-leo-grande"
+  },
+  {
+   "title": "Goosebumps",
+   "year": 2015,
+   "slug": "goosebumps"
   },
   {
    "title": "Happiest Season",
@@ -378,11 +393,6 @@
    "slug": "making-it-fit"
   },
   {
-   "title": "MaXXXine",
-   "year": 2024,
-   "slug": "maxxxine"
-  },
-  {
    "title": "Meet Frankie",
    "year": 2026,
    "slug": "meet-frankie"
@@ -498,11 +508,6 @@
    "slug": "premium-rush"
   },
   {
-   "title": "Rat Race",
-   "year": 2001,
-   "slug": "rat-race"
-  },
-  {
    "title": "Requirements",
    "year": 2026,
    "slug": "requirements"
@@ -531,11 +536,6 @@
    "title": "Snake Eyes",
    "year": 2021,
    "slug": "snake-eyes-2021"
-  },
-  {
-   "title": "Spencer",
-   "year": 2021,
-   "slug": "spencer"
   },
   {
    "title": "Spoilers",
@@ -726,11 +726,6 @@
    "title": "Yellow Bucket",
    "year": 2026,
    "slug": "yellow-bucket"
-  },
-  {
-   "title": "Youth",
-   "year": 2015,
-   "slug": "youth"
   }
  ]
 }
