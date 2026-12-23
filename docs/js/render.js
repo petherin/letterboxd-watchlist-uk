@@ -1,6 +1,6 @@
 // Drawing the results. Film titles and links are only ever inserted as text or as vetted https links, never as HTML.
 
-import { groupByService, alsoOn, filmFacts } from "./results.js?v=__BUILD__";
+import { groupByService, sortRows, alsoOn, filmFacts } from "./results.js?v=__BUILD__";
 import { serviceLinks, posterUrl } from "./links.js?v=__BUILD__";
 import { SERVICE_NOTES } from "./services.js?v=__BUILD__";
 
@@ -72,13 +72,38 @@ function filmRow(row, service) {
   return item;
 }
 
+const SORTS = { title: "Title", runtime: "Runtime" };
+
+/** "Sort by: Title | Runtime" buttons which reorder this group's list. The rows are moved, not redrawn, so open synopses stay open. */
+function sortControls(service, list, rows) {
+  const items = new Map(rows.map((row) => [row, filmRow(row, service)]));
+  list.append(...items.values()); // rows arrive sorted by title
+  const buttons = Object.entries(SORTS).map(([by, label]) => {
+    const button = el("button", "", label);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(by === "title"));
+    button.addEventListener("click", () => {
+      list.append(...sortRows(rows, by).map((row) => items.get(row)));
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+    });
+    return button;
+  });
+  const bar = el("div", "sort", el("span", "", "Sort by"), ...buttons);
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", `Sort ${service} films`);
+  return bar;
+}
+
 /** A collapsible group of films. `service` is null for films with no service (the "not matched" group). */
 function section(title, rows, service, { open = true } = {}) {
   const box = el("details");
   box.open = open;
   box.append(el("summary", "", title, el("span", "n", String(rows.length))));
   if (service && SERVICE_NOTES[service]) box.append(el("p", "note", SERVICE_NOTES[service]));
-  box.append(el("ul", "", ...rows.map((row) => filmRow(row, service))));
+  const list = el("ul", "");
+  if (service && rows.length > 1) box.append(sortControls(service, list, rows));
+  else list.append(...rows.map((row) => filmRow(row, service)));
+  box.append(list);
   return box;
 }
 

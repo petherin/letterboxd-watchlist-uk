@@ -38,6 +38,9 @@
   li.film .body { flex:1; min-width:0; }
   .thumb { flex:none; width:46px; height:69px; border-radius:4px; background:var(--border); object-fit:cover; }
   a { color:var(--accent); }
+  .sort { display:flex; gap:8px; align-items:center; font-size:.85rem; color:var(--muted); }
+  .sort button { width:auto; margin:0; padding:.3em .9em; border-radius:999px; border:1px solid var(--border); background:none; color:var(--fg); font-weight:600; }
+  .sort button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#04130b; }
   .note { margin:0 0 .6em; padding:.5em .7em; border-left:3px solid var(--accent); color:var(--muted); font-size:.85rem; }
   li a.main { font-weight:600; }
   li.dup { border-left:3px solid #e0a100; padding-left:.5em; margin-left:-.5em; }

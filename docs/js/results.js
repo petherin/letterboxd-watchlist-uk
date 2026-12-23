@@ -8,6 +8,12 @@ export const sortKey = (title) => title.replace(/^the\s+(?=\S)/i, "");
 const byTitle = (a, b) =>
   sortKey(a.film.title).localeCompare(sortKey(b.film.title)) || a.film.title.localeCompare(b.film.title);
 
+/** A copy of `rows` ordered by "title" or "runtime" (shortest first, unknown lengths last, ties by title). */
+export function sortRows(rows, by = "title") {
+  const length = (row) => (row.runtime > 0 ? row.runtime : Number.MAX_SAFE_INTEGER);
+  return [...rows].sort(by === "runtime" ? (a, b) => length(a) - length(b) || byTitle(a, b) : byTitle);
+}
+
 /** 118 -> "1h 58m", 120 -> "2h", 45 -> "45m", unknown -> "". */
 export function formatRuntime(minutes) {
   if (!(minutes > 0)) return "";
@@ -33,7 +39,7 @@ export const availableRows = (rows) => rows.filter((r) => r.services.length > 0)
 /** [{ service, items }] in the order of SERVICES, films sorted by title, empty services left out. */
 export function groupByService(rows, services = SERVICES) {
   return Object.keys(services)
-    .map((service) => ({ service, items: rows.filter((r) => r.services.includes(service)).sort(byTitle) }))
+    .map((service) => ({ service, items: sortRows(rows.filter((r) => r.services.includes(service))) }))
     .filter((group) => group.items.length > 0);
 }
 

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert";
 import { slugify, serviceLinks, safeTmdbLink } from "../../docs/js/links.js";
-import { groupByService, availableRows, duplicateRows, alsoOn, formatResultsText } from "../../docs/js/results.js";
+import { groupByService, sortRows, availableRows, duplicateRows, alsoOn, formatResultsText } from "../../docs/js/results.js";
 import { SERVICES, SERVICE_NOTES } from "../../docs/js/services.js";
 
 test("slugify", () => {
@@ -108,4 +108,13 @@ test("groupByService ignores a leading The when sorting titles", () => {
   const film = (title) => ({ film: { title, year: null, uri: "" }, found: true, services: ["Netflix"], details: [], link: null });
   const groups = groupByService([film("The Thing"), film("Alien"), film("The Abyss"), film("Heat"), film("Theory of Everything")]);
   assert.deepStrictEqual(groups[0].items.map((r) => r.film.title), ["The Abyss", "Alien", "Heat", "Theory of Everything", "The Thing"]);
+});
+
+test("sortRows orders by runtime (shortest first, unknown last, ties by title) or by title, without changing the input", () => {
+  const film = (title, runtime) => ({ film: { title }, runtime });
+  const input = [film("Heat", 170), film("Unknown", null), film("The Thing", 109), film("Alien", 117), film("Brick", 109)];
+  const titles = (by) => sortRows(input, by).map((r) => r.film.title);
+  assert.deepStrictEqual(titles("runtime"), ["Brick", "The Thing", "Alien", "Heat", "Unknown"]);
+  assert.deepStrictEqual(titles("title"), ["Alien", "Brick", "Heat", "The Thing", "Unknown"]);
+  assert.strictEqual(input[0].film.title, "Heat");
 });
