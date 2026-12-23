@@ -1,16 +1,11 @@
 {
- "updated": "2026-12-22T05:20:16.783Z",
+ "updated": "2026-12-23T05:19:54.304Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
    "title": "127 Hours",
    "year": 2010,
    "slug": "127-hours"
-  },
-  {
-   "title": "50 First Dates",
-   "year": 2004,
-   "slug": "50-first-dates"
   },
   {
    "title": "A Christmas Carol",
@@ -173,6 +168,11 @@
    "slug": "everything-everywhere-all-at-once"
   },
   {
+   "title": "Evolution",
+   "year": 2001,
+   "slug": "evolution"
+  },
+  {
    "title": "Father Christmas",
    "year": null,
    "slug": "father-christmas"
@@ -206,6 +206,11 @@
    "title": "Goosebumps",
    "year": 2015,
    "slug": "goosebumps"
+  },
+  {
+   "title": "Goosebumps 2: Haunted Halloween",
+   "year": 2018,
+   "slug": "goosebumps-2-haunted-halloween"
   },
   {
    "title": "Happiest Season",
@@ -478,6 +483,11 @@
    "slug": "notice-me"
   },
   {
+   "title": "Nuns on the Run",
+   "year": 1990,
+   "slug": "nuns-on-the-run"
+  },
+  {
    "title": "Nutcrackers",
    "year": 2024,
    "slug": "nutcrackers"
@@ -616,11 +626,6 @@
    "title": "The Invitation",
    "year": 2022,
    "slug": "the-invitation-2022"
-  },
-  {
-   "title": "The Killing Fields",
-   "year": 1984,
-   "slug": "the-killing-fields"
   },
   {
    "title": "The Kitchen",
