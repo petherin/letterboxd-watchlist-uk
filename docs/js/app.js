@@ -118,16 +118,21 @@ async function runCheck() {
 async function shareResults() {
   els.error.textContent = "";
   try {
-    await navigator.share({ title: "Watchlist UK", text: shareText });
+    // Text only: with a title too, the Mac share sheet treats it as a second item ("2 Images").
+    await navigator.share({ text: shareText });
   } catch (error) {
     if (error && error.name === "AbortError") return; // the share sheet was closed without sharing
     // Some browsers offer sharing and then refuse it, so fall back to the clipboard.
-    const reason = (error && error.name) || "unknown error";
+    // InvalidStateError means the browser thinks an earlier share is still open; reloading clears that.
+    const name = (error && error.name) || "unknown error";
+    const problem = name === "InvalidStateError"
+      ? "The browser thinks your last share is still open (reload the page to share again)"
+      : `Couldn't open the share sheet (${name})`;
     try {
       await copyText(shareText);
-      els.error.textContent = `Couldn't open the share sheet (${reason}), so the results were copied instead. Paste them wherever you like.`;
+      els.error.textContent = `${problem}, so the results were copied instead. Paste them wherever you like.`;
     } catch {
-      els.error.textContent = `Couldn't open the share sheet (${reason}). Try Copy as text.`;
+      els.error.textContent = `${problem}. Try Copy as text.`;
     }
   }
 }
