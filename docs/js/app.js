@@ -116,17 +116,30 @@ async function runCheck() {
 // ---- Buttons --------------------------------------------------------------
 
 async function shareResults() {
+  els.error.textContent = "";
   try {
     await navigator.share({ title: "Watchlist UK", text: shareText });
   } catch (error) {
-    if (error && error.name !== "AbortError") els.error.textContent = "Couldn't open the share sheet. Try Copy as text.";
+    if (error && error.name === "AbortError") return; // the share sheet was closed without sharing
+    // Some browsers offer sharing and then refuse it, so fall back to the clipboard.
+    const reason = (error && error.name) || "unknown error";
+    try {
+      await copyText(shareText);
+      els.error.textContent = `Couldn't open the share sheet (${reason}), so the results were copied instead. Paste them wherever you like.`;
+    } catch {
+      els.error.textContent = `Couldn't open the share sheet (${reason}). Try Copy as text.`;
+    }
   }
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+  else copyWithTextarea(text);
 }
 
 async function copyResults() {
   try {
-    if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareText);
-    else copyWithTextarea(shareText);
+    await copyText(shareText);
     els.copy.textContent = "Copied!";
   } catch {
     els.copy.textContent = "Couldn't copy";
