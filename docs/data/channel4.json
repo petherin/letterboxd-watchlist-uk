@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:20:07.611Z",
+ "updated": "2026-12-26T05:19:17.732Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
@@ -78,6 +78,11 @@
    "slug": "boxing-day"
   },
   {
+   "title": "Brassed Off",
+   "year": 1996,
+   "slug": "brassed-off"
+  },
+  {
    "title": "Broker",
    "year": 2022,
    "slug": "broker"
@@ -113,14 +118,14 @@
    "slug": "christmas-with-the-kranks"
   },
   {
+   "title": "Cloudy with a Chance of Meatballs",
+   "year": 2009,
+   "slug": "cloudy-with-a-chance-of-meatballs"
+  },
+  {
    "title": "Corsage",
    "year": 2022,
    "slug": "corsage"
-  },
-  {
-   "title": "Criss Cross",
-   "year": 1949,
-   "slug": "criss-cross-1949"
   },
   {
    "title": "Daredevil",
@@ -196,6 +201,11 @@
    "title": "For Sama",
    "year": null,
    "slug": "for-sama"
+  },
+  {
+   "title": "Gladiator",
+   "year": 2000,
+   "slug": "gladiator"
   },
   {
    "title": "Good Luck to You, Leo Grande",
@@ -378,11 +388,6 @@
    "slug": "lady-chatterleys-lover"
   },
   {
-   "title": "Lean on Pete",
-   "year": 2017,
-   "slug": "lean-on-pete"
-  },
-  {
    "title": "Lesbian Space Princess",
    "year": 2025,
    "slug": "lesbian-space-princess"
@@ -458,6 +463,11 @@
    "slug": "moffie"
   },
   {
+   "title": "Mog's Bad Thing",
+   "year": null,
+   "slug": "mogs-bad-thing"
+  },
+  {
    "title": "Mog's Christmas",
    "year": null,
    "slug": "mogs-christmas"
@@ -476,11 +486,6 @@
    "title": "Mrs Doubtfire",
    "year": 1993,
    "slug": "mrs-doubtfire"
-  },
-  {
-   "title": "Multiplicity",
-   "year": 1996,
-   "slug": "multiplicity"
   },
   {
    "title": "None of Us?",
@@ -546,6 +551,11 @@
    "title": "Shagbands",
    "year": 2020,
    "slug": "shagbands"
+  },
+  {
+   "title": "Sink the Bismarck!",
+   "year": 1960,
+   "slug": "sink-the-bismarck"
   },
   {
    "title": "Sleep",
@@ -646,6 +656,11 @@
    "title": "The Kitchen",
    "year": 2023,
    "slug": "the-kitchen"
+  },
+  {
+   "title": "The Lion King",
+   "year": 2019,
+   "slug": "the-lion-king-2019"
   },
   {
    "title": "The Night of the 12th",
