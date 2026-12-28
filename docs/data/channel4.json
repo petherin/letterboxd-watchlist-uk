@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:19:43.569Z",
+ "updated": "2026-12-28T05:22:15.857Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
@@ -106,11 +106,6 @@
    "title": "Carol",
    "year": 2015,
    "slug": "carol"
-  },
-  {
-   "title": "Chopper",
-   "year": 2000,
-   "slug": "chopper"
   },
   {
    "title": "Christmas with the Kranks",
@@ -383,6 +378,11 @@
    "slug": "killing-anna"
   },
   {
+   "title": "Kingdom of the Planet of the Apes",
+   "year": 2024,
+   "slug": "kingdom-of-the-planet-of-the-apes"
+  },
+  {
    "title": "Klokkenluider",
    "year": 2022,
    "slug": "klokkenluider"
@@ -538,11 +538,6 @@
    "slug": "paw-patrol-the-movie"
   },
   {
-   "title": "Playground",
-   "year": 2021,
-   "slug": "playground"
-  },
-  {
    "title": "Please Mistress",
    "year": 2026,
    "slug": "please-mistress"
@@ -668,6 +663,11 @@
    "slug": "the-invitation-2022"
   },
   {
+   "title": "The Killing of a Sacred Deer",
+   "year": 2017,
+   "slug": "the-killing-of-a-sacred-deer"
+  },
+  {
    "title": "The Kitchen",
    "year": 2023,
    "slug": "the-kitchen"
@@ -741,6 +741,16 @@
    "title": "Transporter 3",
    "year": 2008,
    "slug": "transporter-3"
+  },
+  {
+   "title": "Turner & Hooch",
+   "year": 1989,
+   "slug": "turner-hooch"
+  },
+  {
+   "title": "Twister",
+   "year": 1996,
+   "slug": "twister"
   },
   {
    "title": "Two Single Beds",
