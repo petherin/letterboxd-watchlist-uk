@@ -1,16 +1,11 @@
 {
- "updated": "2026-12-28T05:22:15.857Z",
+ "updated": "2026-12-29T05:28:17.913Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
    "title": "127 Hours",
    "year": 2010,
    "slug": "127-hours"
-  },
-  {
-   "title": "A Christmas Carol",
-   "year": 1984,
-   "slug": "a-christmas-carol"
   },
   {
    "title": "A Response to Your Message",
@@ -21,11 +16,6 @@
    "title": "A Room with a View",
    "year": 1985,
    "slug": "a-room-with-a-view"
-  },
-  {
-   "title": "American Gangster",
-   "year": 2007,
-   "slug": "american-gangster"
   },
   {
    "title": "Arthur Christmas",
@@ -98,14 +88,14 @@
    "slug": "butchers-crossing"
   },
   {
+   "title": "Captain Phillips",
+   "year": 2023,
+   "slug": "captain-phillips"
+  },
+  {
    "title": "Cardiff",
    "year": 2022,
    "slug": "cardiff"
-  },
-  {
-   "title": "Carol",
-   "year": 2015,
-   "slug": "carol"
   },
   {
    "title": "Christmas with the Kranks",
@@ -121,6 +111,11 @@
    "title": "Cloudy with a Chance of Meatballs 2",
    "year": 2013,
    "slug": "cloudy-with-a-chance-of-meatballs-2"
+  },
+  {
+   "title": "Commando",
+   "year": 1985,
+   "slug": "commando-1985"
   },
   {
    "title": "Corsage",
@@ -176,6 +171,11 @@
    "title": "Evolution",
    "year": 2001,
    "slug": "evolution"
+  },
+  {
+   "title": "Fantastic Voyage",
+   "year": 1966,
+   "slug": "fantastic-voyage"
   },
   {
    "title": "Father Christmas",
@@ -243,6 +243,11 @@
    "slug": "heat-1995"
   },
   {
+   "title": "Hidden Figures",
+   "year": 2016,
+   "slug": "hidden-figures"
+  },
+  {
    "title": "Holy Cow",
    "year": 2024,
    "slug": "holy-cow"
@@ -301,11 +306,6 @@
    "title": "Hugged People, Hug People",
    "year": 2026,
    "slug": "hugged-people-hug-people"
-  },
-  {
-   "title": "Hush",
-   "year": 2008,
-   "slug": "hush"
   },
   {
    "title": "I Saw the TV Glow",
@@ -428,11 +428,6 @@
    "slug": "meet-frankie"
   },
   {
-   "title": "Men in Black",
-   "year": 1997,
-   "slug": "men-in-black"
-  },
-  {
    "title": "Men in Black 3",
    "year": 2012,
    "slug": "men-in-black-3"
@@ -446,11 +441,6 @@
    "title": "MESH",
    "year": null,
    "slug": "mesh"
-  },
-  {
-   "title": "Miracle on 34th Street",
-   "year": 1994,
-   "slug": "miracle-on-34th-street-1994"
   },
   {
    "title": "Misericordia",
@@ -533,6 +523,11 @@
    "slug": "omen-2023"
   },
   {
+   "title": "On the Come Up",
+   "year": 2022,
+   "slug": "on-the-come-up"
+  },
+  {
    "title": "Paw Patrol: The Movie",
    "year": 2021,
    "slug": "paw-patrol-the-movie"
@@ -593,6 +588,11 @@
    "slug": "stage-mother"
   },
   {
+   "title": "Steel Magnolias",
+   "year": 1989,
+   "slug": "steel-magnolias"
+  },
+  {
    "title": "The Actors",
    "year": 2003,
    "slug": "the-actors"
@@ -626,11 +626,6 @@
    "title": "The Child in Time",
    "year": 2017,
    "slug": "the-child-in-time"
-  },
-  {
-   "title": "The Equalizer 3",
-   "year": 2023,
-   "slug": "the-equalizer-3"
   },
   {
    "title": "The Florida Project",
@@ -678,6 +673,11 @@
    "slug": "the-lion-king-2019"
   },
   {
+   "title": "The Monuments Men",
+   "year": 2014,
+   "slug": "the-monuments-men"
+  },
+  {
    "title": "The Night of the 12th",
    "year": 2022,
    "slug": "the-night-of-the-12th"
@@ -716,11 +716,6 @@
    "title": "The Vourdalak",
    "year": 2023,
    "slug": "the-vourdalak"
-  },
-  {
-   "title": "The Yellow Mountain",
-   "year": 1954,
-   "slug": "the-yellow-mountain"
   },
   {
    "title": "Titanic",
