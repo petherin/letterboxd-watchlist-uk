@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T05:28:17.913Z",
+ "updated": "2026-12-30T05:20:25.113Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
@@ -16,11 +16,6 @@
    "title": "A Room with a View",
    "year": 1985,
    "slug": "a-room-with-a-view"
-  },
-  {
-   "title": "Arthur Christmas",
-   "year": 2011,
-   "slug": "arthur-christmas"
   },
   {
    "title": "Babes",
@@ -116,11 +111,6 @@
    "title": "Commando",
    "year": 1985,
    "slug": "commando-1985"
-  },
-  {
-   "title": "Corsage",
-   "year": 2022,
-   "slug": "corsage"
   },
   {
    "title": "Daredevil",
@@ -248,29 +238,9 @@
    "slug": "hidden-figures"
   },
   {
-   "title": "Holy Cow",
-   "year": 2024,
-   "slug": "holy-cow"
-  },
-  {
    "title": "Home",
    "year": 2015,
    "slug": "home-2015"
-  },
-  {
-   "title": "Home Alone",
-   "year": 1990,
-   "slug": "home-alone"
-  },
-  {
-   "title": "Home Alone 2: Lost in New York",
-   "year": 1992,
-   "slug": "home-alone-2-lost-in-new-york"
-  },
-  {
-   "title": "Home Alone 3",
-   "year": 1997,
-   "slug": "home-alone-3"
   },
   {
    "title": "Honest Thief",
@@ -286,11 +256,6 @@
    "title": "How I Live Now",
    "year": 2013,
    "slug": "how-i-live-now"
-  },
-  {
-   "title": "How the Grinch Stole Christmas",
-   "year": 2000,
-   "slug": "how-the-grinch-stole-christmas"
   },
   {
    "title": "How to Have Sex",
@@ -493,6 +458,11 @@
    "slug": "mulan-2020"
   },
   {
+   "title": "Next Goal Wins",
+   "year": 2023,
+   "slug": "next-goal-wins"
+  },
+  {
    "title": "None of Us?",
    "year": 2026,
    "slug": "none-of-us"
@@ -538,6 +508,11 @@
    "slug": "please-mistress"
   },
   {
+   "title": "Poor Things",
+   "year": 2023,
+   "slug": "poor-things"
+  },
+  {
    "title": "Premium Rush",
    "year": 2012,
    "slug": "premium-rush"
@@ -561,11 +536,6 @@
    "title": "Sink the Bismarck!",
    "year": 1960,
    "slug": "sink-the-bismarck"
-  },
-  {
-   "title": "Sleep",
-   "year": 2023,
-   "slug": "sleep"
   },
   {
    "title": "Small, Slow But Steady",
@@ -673,6 +643,11 @@
    "slug": "the-lion-king-2019"
   },
   {
+   "title": "The Lobster",
+   "year": 2015,
+   "slug": "the-lobster"
+  },
+  {
    "title": "The Monuments Men",
    "year": 2014,
    "slug": "the-monuments-men"
@@ -716,6 +691,11 @@
    "title": "The Vourdalak",
    "year": 2023,
    "slug": "the-vourdalak"
+  },
+  {
+   "title": "The Worst Person in the World",
+   "year": 2021,
+   "slug": "the-worst-person-in-the-world"
   },
   {
    "title": "Titanic",
