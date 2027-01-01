@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:19:47.791Z",
+ "updated": "2027-01-01T05:21:23.029Z",
  "source": "https://www.channel4.com/categories/film",
  "films": [
   {
@@ -38,19 +38,9 @@
    "slug": "battleship"
   },
   {
-   "title": "Beau Is Afraid",
-   "year": 2023,
-   "slug": "beau-is-afraid"
-  },
-  {
    "title": "Bend of the River",
    "year": 1952,
    "slug": "bend-of-the-river"
-  },
-  {
-   "title": "Best of Iris: Cardiff Charm",
-   "year": null,
-   "slug": "best-of-iris-cardiff-charm"
   },
   {
    "title": "Between Breath & Silence",
@@ -83,11 +73,6 @@
    "slug": "broker"
   },
   {
-   "title": "Burger",
-   "year": 2013,
-   "slug": "burger"
-  },
-  {
    "title": "Butcher's Crossing",
    "year": 2022,
    "slug": "butchers-crossing"
@@ -96,11 +81,6 @@
    "title": "Captain Phillips",
    "year": 2023,
    "slug": "captain-phillips"
-  },
-  {
-   "title": "Cardiff",
-   "year": 2022,
-   "slug": "cardiff"
   },
   {
    "title": "Christmas with the Kranks",
@@ -128,6 +108,11 @@
    "slug": "daredevil"
   },
   {
+   "title": "Dazed and Confused",
+   "year": 1993,
+   "slug": "dazed-and-confused"
+  },
+  {
    "title": "Dead Man's Shoes",
    "year": 2004,
    "slug": "dead-mans-shoes"
@@ -138,11 +123,6 @@
    "slug": "deck-the-halls"
   },
   {
-   "title": "Die Hard",
-   "year": 1988,
-   "slug": "die-hard"
-  },
-  {
    "title": "Die Hard 2",
    "year": 1990,
    "slug": "die-hard-2"
@@ -151,6 +131,11 @@
    "title": "Drive-Away Dolls",
    "year": 2024,
    "slug": "drive-away-dolls"
+  },
+  {
+   "title": "East Is East",
+   "year": 1999,
+   "slug": "east-is-east"
   },
   {
    "title": "Eric, Ernie and Me",
@@ -226,11 +211,6 @@
    "title": "Goosebumps 2: Haunted Halloween",
    "year": 2018,
    "slug": "goosebumps-2-haunted-halloween"
-  },
-  {
-   "title": "Happiest Season",
-   "year": 2020,
-   "slug": "happiest-season"
   },
   {
    "title": "Hear My Song",
@@ -518,9 +498,19 @@
    "slug": "premium-rush"
   },
   {
+   "title": "Quadrophenia",
+   "year": 1979,
+   "slug": "quadrophenia"
+  },
+  {
    "title": "Requirements",
    "year": 2026,
    "slug": "requirements"
+  },
+  {
+   "title": "River of No Return",
+   "year": 1954,
+   "slug": "river-of-no-return"
   },
   {
    "title": "Sexy Beast",
@@ -543,9 +533,9 @@
    "slug": "sink-the-bismarck"
   },
   {
-   "title": "Small, Slow But Steady",
-   "year": 2022,
-   "slug": "small-slow-but-steady"
+   "title": "Sleepless in Seattle",
+   "year": 1993,
+   "slug": "sleepless-in-seattle"
   },
   {
    "title": "Snake Eyes",
@@ -556,11 +546,6 @@
    "title": "Spartacus",
    "year": 1960,
    "slug": "spartacus"
-  },
-  {
-   "title": "Spoilers",
-   "year": 2016,
-   "slug": "spoilers"
   },
   {
    "title": "Stage Mother",
@@ -681,6 +666,11 @@
    "title": "The Snowman and the Snowdog",
    "year": null,
    "slug": "the-snowman-and-the-snowdog"
+  },
+  {
+   "title": "The Theory of Everything",
+   "year": 2014,
+   "slug": "the-theory-of-everything"
   },
   {
    "title": "The Tom Cruise Interviews",
